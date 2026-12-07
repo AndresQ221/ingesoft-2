@@ -10,12 +10,14 @@ from ctypes import wintypes
 
 import psutil
 from amd_power import amd_sensor
+from cpu_temperature import CpuTemperatureSensor
 
 
-def readings(sensor):
+def readings(sensor, cpu_sensor):
     return {
         "cpuPct": psutil.cpu_percent(),
         "ramPct": psutil.virtual_memory().percent,
+        "cpuTempC": cpu_sensor.read(),
         **(sensor.read(include_temperatures=True) if sensor else {}),
     }
 
@@ -29,8 +31,9 @@ class Overlay:
     TOGGLE = 1
     EXIT = 2
 
-    def __init__(self, sensor, corner):
+    def __init__(self, sensor, cpu_sensor, corner):
         self.sensor = sensor
+        self.cpu_sensor = cpu_sensor
         self.root = tk.Tk(className="PCMonitorOverlay")
         self.root.title("PC Monitor Overlay")
         self.root.withdraw()
@@ -80,11 +83,11 @@ class Overlay:
         self.handle = handle
 
     def update_metrics(self):
-        sample = readings(self.sensor)
+        sample = readings(self.sensor, self.cpu_sensor)
         power = sample.get("power")
         values = [
             (sample.get("cpuPct"), "%"), (sample.get("ramPct"), "%"), (sample.get("gpuPct"), "%"),
-            (None, " °C"), (sample.get("gpuTempC"), " °C"), (sample.get("gpuHotspotC"), " °C"),
+            (sample.get("cpuTempC"), " °C"), (sample.get("gpuTempC"), " °C"), (sample.get("gpuHotspotC"), " °C"),
             (power["watts"] if power else None, " W"),
         ]
         for label, (value, unit) in zip(self.labels, values):
@@ -130,13 +133,17 @@ def main():
     args = parser.parse_args()
     if sys.platform != "win32":
         parser.error("This overlay requires Windows.")
-    with amd_sensor() as sensor:
+    with CpuTemperatureSensor() as cpu_sensor, amd_sensor() as sensor:
         if args.probe:
             psutil.cpu_percent()
-            time.sleep(1)
-            print(json.dumps({**readings(sensor), "cpuTempC": None}))
+            deadline = time.monotonic() + (6 if cpu_sensor.status is None else 1)
+            sample = readings(sensor, cpu_sensor)
+            while sample["cpuTempC"] is None and time.monotonic() < deadline:
+                time.sleep(0.25)
+                sample = readings(sensor, cpu_sensor)
+            print(json.dumps({**sample, "cpuTempStatus": cpu_sensor.status}))
         else:
-            Overlay(sensor, args.corner).run()
+            Overlay(sensor, cpu_sensor, args.corner).run()
 
 
 if __name__ == "__main__":
