@@ -43,14 +43,18 @@ On a PC with a compatible AMD driver, install the optional [AMD ADLX Python bind
 
 Each power sample includes watts, source, and measurement scope. The comparison integrates adjacent readings from the same source and scope, clips them to the session boundaries, and excludes intervals longer than 30 seconds. The result is measured-interval energy in Wh, alongside its percentage of session time covered. Sessions without usable intervals show **Unavailable**, and the energy difference requires matching sources and scope.
 
-Run `mvn -f Final-Project/backend/pom.xml test` from the repository root. The energy tests use synthetic values to verify boundary interpolation, gaps and missing readings, unavailable energy, and source compatibility. They require neither a GPU nor a database.
-
 | Session endpoint | Behavior |
 | --- | --- |
 | `GET /api/v1/devices/local-pc/sessions` | Lists saved sessions, most recent first. |
 | `POST /api/v1/devices/local-pc/sessions` | Opens a session using a JSON body such as `{"label":"Idle"}`. |
 | `PATCH /api/v1/devices/local-pc/sessions/{id}/close` | Closes a session. Retrying preserves its original end time. |
 | `GET /api/v1/devices/local-pc/sessions/comparison?baselineId=…&candidateId=…` | Summarizes and compares two distinct closed sessions. |
+
+## Backend tests and continuous integration
+
+Run `mvn -f Final-Project/backend/pom.xml test` from the repository root. The energy tests use synthetic values to verify boundary interpolation, gaps and missing readings, unavailable energy, and source compatibility. They require neither a GPU nor a database.
+
+[Backend CI](https://github.com/AndresQ221/ingesoft-2/actions/workflows/ci.yml) runs the same Maven test suite with Java 21 on a GitHub-hosted Ubuntu runner for pushes to `main` and pull requests targeting `main`. It can also be started manually from the Actions page. The job uses the checked-in test fixtures and runs independently of any local telemetry, hardware inventory, or credentials.
 
 ## Deliveries
 
