@@ -12,3 +12,8 @@ Proyecto final de Andres Sebastian Sanchez Quintero.
 
 - [Abrir el PDF del taller](Workshop-1/Workshop-1.pdf)
 - [Localizar cada evidencia para la evaluación](Workshop-1/README.md)
+
+## Taller 2 · Diseño y modelado
+
+- [Abrir el PDF del taller](Workshop-2/Workshop-2.pdf)
+- [Localizar cada artefacto para la evaluación](Workshop-2/README.md)
