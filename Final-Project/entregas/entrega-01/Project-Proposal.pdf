@@ -1,0 +1,113 @@
+%PDF-1.3
+%âãÏÓ
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Monitor de recursos y energ\355a del PC)
+/Author (Andres Sebastian Sanchez Quintero)
+/Subject (Entrega 01 \055 Propuesta general del proyecto)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 4643
+>>
+stream
+BT /F2 10 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 743 Tm (INGENIERÍA DE SOFTWARE II  /  ENTREGA 01) Tj ET
+BT /F2 26 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 707 Tm (Monitor de recursos y energía del PC) Tj ET
+BT /F1 13 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 683 Tm (Propuesta general del proyecto) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 661 Tm (Andres Sebastian Sanchez Quintero) Tj ET
+0.76 0.81 0.85 RG 0.6 w 56 644 m 556 644 l S
+BT /F2 13 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 622 Tm (1. Descripción del sistema) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 604 Tm (Las herramientas de monitoreo muestran cómo se comporta el PC en el momento. Sin un historial,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 590 Tm (resulta difícil saber cómo cambian el uso de recursos y el consumo de energía entre actividades como) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 576 Tm (estar en reposo o jugar.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 558 Tm (La aplicación web recogerá datos de un PC con Windows. Un recolector local enviará muestras con) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 544 Tm (fecha y hora a una API REST, que las validará y guardará en PostgreSQL. El panel web consultará la) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 530 Tm (API para mostrar tendencias y comparar sesiones. El backend se organizará en capas de) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 516 Tm (presentación, aplicación, dominio e infraestructura.) Tj ET
+BT /F2 13 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 488 Tm (2. Actores) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 470 Tm (Propietario del PC. Inicia y etiqueta sesiones, consulta el historial y compara dos sesiones en el panel.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 452 Tm (Recolector local. Se ejecuta en el PC monitoreado, lee las métricas disponibles y envía las muestras) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 438 Tm (por lotes a la API.) Tj ET
+BT /F2 13 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 410 Tm (3. Funcionalidades principales) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 392 Tm (-) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 392 Tm (Registrar el uso de CPU y memoria RAM a intervalos regulares. Capturar la potencia en vatios) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 378 Tm (cuando haya una fuente compatible e indicar qué mide.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 360 Tm (-) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 360 Tm (Etiquetar sesiones por actividad y filtrar las gráficas históricas por fecha y métrica.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 342 Tm (-) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 342 Tm (Comparar dos sesiones por uso promedio y máximo de CPU y RAM, duración y energía en) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 328 Tm (vatios-hora cuando existan lecturas de potencia comparables.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 310 Tm (-) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 310 Tm (Indicar cuándo faltan datos de potencia y qué parte de la sesión tiene lecturas. La energía calculada) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 296 Tm (a partir de un sensor de componente corresponde a ese componente. Para medir todo el PC se) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 68 282 Tm (requiere una fuente que mida el equipo completo.) Tj ET
+BT /F2 13 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 254 Tm (4. Autor y responsabilidades) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 236 Tm (Andres Sebastian Sanchez Quintero es el único autor y se encargará de los requisitos, la arquitectura,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 222 Tm (el desarrollo del recolector, la API y el panel, el diseño de la base de datos, las pruebas, CI/CD y la) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 208 Tm (documentación.) Tj ET
+BT /F2 13 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 180 Tm (5. Tecnologías y frameworks) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 162 Tm (Java y Spring Boot para la API REST por capas, PostgreSQL para almacenar mediciones y sesiones,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 148 Tm (y HTML y JavaScript para el panel. El recolector usará Python con psutil para leer CPU y RAM. La) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 134 Tm (captura de potencia dependerá de la validación del hardware. JUnit y GitHub Actions se usarán para) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.23 rg 1 0 0 1 56 120 Tm (automatizar las pruebas del backend.) Tj ET
+0.76 0.81 0.85 RG 0.6 w 56 48 m 556 48 l S
+BT /F2 8 Tf 0.06 0.25 0.36 rg 1 0 0 1 56 32 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA  /  2026-II) Tj ET
+BT /F1 8 Tf 0.13 0.18 0.23 rg 1 0 0 1 551 32 Tm (1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000205 00000 n 
+0000000264 00000 n 
+0000000313 00000 n 
+0000000612 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+5307
+%%EOF
