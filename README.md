@@ -15,17 +15,17 @@ Proyecto final de Andres Sebastian Sanchez Quintero.
 - [Revisar el checklist de evaluación](Final-Project/entregas/entrega-01/README.md)
 - [Ver el índice del proyecto final](Final-Project/README.md)
 
-## Requisitos y planeación
-
-- [Abrir el PDF de requisitos y planeación](Workshop-1/Workshop-1.pdf)
-- [Localizar cada evidencia para la evaluación](Workshop-1/README.md)
-
-## Entrega 2 · Parte 1 — Diseño y modelado
+## Entrega 02 · Parte 1 — Diseño y modelado
 
 - [Abrir el PDF de la Parte 1](Workshop-2/Workshop-2.pdf)
 - [Localizar las evidencias de la Parte 1](Workshop-2/README.md#part-1--domain-models-and-mockups)
 
-## Entrega 2 · Parte 2 — Procesos y arquitectura
+## Entrega 02 · Parte 2 — Procesos y arquitectura
 
 - [Abrir el PDF de la Parte 2](Workshop-2/Workshop-2-Part-2.pdf)
 - [Localizar las evidencias de la Parte 2](Workshop-2/README.md#part-2--process-and-architecture)
+
+## Requisitos y planeación
+
+- [Abrir el PDF de requisitos y planeación](Workshop-1/Workshop-1.pdf)
+- [Localizar cada evidencia para la evaluación](Workshop-1/README.md)
