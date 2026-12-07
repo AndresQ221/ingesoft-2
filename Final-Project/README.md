@@ -27,6 +27,12 @@ The API listens only on loopback. The dashboard refreshes every five seconds.
 
 On Windows, **PC components** lists the detected CPU, graphics, memory, drives, motherboard, and operating system. Expand **Technical specifications** on a card for the fields reported by Windows. The loopback API reads them on request and excludes serial numbers. The inventory is not saved to PostgreSQL.
 
+## Windows game overlay
+
+Run `python Final-Project/collector/overlay.py` with the collector's Python environment, then set the game to **borderless windowed** mode on the primary display. The overlay refreshes once per second and starts in the top-right corner. Use `--corner bottom-left`, `bottom-right`, or `top-left` to change the position. Press **Ctrl+Alt+F9** to hide or show it and **Ctrl+Alt+F10** to exit.
+
+The overlay reads CPU and RAM usage locally through psutil. With the optional AMD ADLX binding it also displays GPU utilization, temperature, hotspot temperature, and power when supported. CPU temperature is unavailable through these sources. Run with `--probe` to check which values the machine reports. The existing collector handles session history independently.
+
 ## Record and compare activity sessions
 
 1. Keep the collector running. In **Activity sessions**, enter a name such as `Idle` and select **Start session**. Let it record several samples before selecting **End session**.

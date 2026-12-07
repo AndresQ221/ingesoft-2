@@ -10,6 +10,7 @@ class AmdSensor:
         self.monitor = system.GetPerformanceMonitoringServices()
         self.gpu = self.method_name = self.scope = self.source = None
         self.supports_usage = False
+        self.temperature_metrics = {}
         for gpu in system.GetGPUs():
             support = self.monitor.GetSupportedGPUMetrics(gpu)
             if support is None:
@@ -21,15 +22,22 @@ class AmdSensor:
             else:
                 method_name, scope = None, None
             supports_usage = support.IsSupportedGPUUsage()
-            if not method_name and not supports_usage:
+            temperatures = {
+                key: metric for key, metric in (
+                    ("gpuTempC", "GPUTemperature"),
+                    ("gpuHotspotC", "GPUHotspotTemperature"),
+                ) if getattr(support, "IsSupported" + metric, lambda: False)()
+            }
+            if not method_name and not supports_usage and not temperatures:
                 continue
             self.gpu, self.method_name, self.scope = gpu, method_name, scope
             self.supports_usage = supports_usage
+            self.temperature_metrics = temperatures
             if method_name:
                 self.source = f"AMD ADLX {method_name} ({gpu.Name()}, {gpu.UniqueId()})"
             break
 
-    def read(self):
+    def read(self, *, include_temperatures=False):
         try:
             metrics = self.monitor.GetCurrentGPUMetrics(self.gpu)
         except RuntimeError:
@@ -43,6 +51,11 @@ class AmdSensor:
         watts = self.read_metric(metrics, self.method_name) if self.method_name else None
         if watts is not None and 0 <= watts <= 1_000_000:
             values["power"] = {"watts": watts, "source": self.source, "scope": self.scope}
+        if include_temperatures:
+            for key, method in self.temperature_metrics.items():
+                temperature = self.read_metric(metrics, method)
+                if temperature is not None:
+                    values[key] = temperature
         return values
 
     @staticmethod
