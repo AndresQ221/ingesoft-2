@@ -15,5 +15,6 @@ Proyecto final de Andres Sebastian Sanchez Quintero.
 
 ## Taller 2 · Diseño y modelado
 
-- [Abrir el PDF del taller](Workshop-2/Workshop-2.pdf)
+- [Abrir el PDF de la Parte 1](Workshop-2/Workshop-2.pdf)
+- [Abrir el PDF de la Parte 2](Workshop-2/Workshop-2-Part-2.pdf)
 - [Localizar cada artefacto para la evaluación](Workshop-2/README.md)

@@ -1,0 +1,285 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Workshop 2 \055 Design Part 2)
+/Author (Andres Sebastian Sanchez Quintero)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 6171
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 2  /  DESIGN PART 2  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Register and compare sessions) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (6. Process activity diagram  /  Author: Andres Sebastian Sanchez Quintero) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 650 Tm (The PC owner records activities and uses the dashboard to compare resource usage and available) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 635 Tm (energy data.) Tj ET
+0.06 0.23 0.33 rg 209 624 m 209 626.76142375 206.76142375 629 204 629 c 201.23857625 629 199 626.76142375 199 624 c 199 621.23857625 201.23857625 619 204 619 c 206.76142375 619 209 621.23857625 209 624 c f
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 619 m 204 607 l S [] 0 d
+204 607 m 207.36 613.14 l S
+204 607 m 200.64 613.14 l S
+0.92 0.96 0.97 rg 79 566 250 41 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 89 592 Tm (Owner | Start a labeled session) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 89 578 Tm (API stores the label and start time.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 566 m 204 554 l S [] 0 d
+204 554 m 207.36 560.14 l S
+204 554 m 200.64 560.14 l S
+0.92 0.96 0.97 rg 79 510 250 44 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 89 539 Tm (Collector and API | Record telemetry) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 89 525 Tm (Collector submits batches; API validates and saves them.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 510 m 204 498 l S [] 0 d
+204 498 m 207.36 504.14 l S
+204 498 m 200.64 504.14 l S
+0.92 0.96 0.97 rg 79 457 250 41 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 89 483 Tm (Owner | End the session) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 89 469 Tm (API stores the end time.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 457 m 204 450 l S [] 0 d
+204 450 m 207.36 456.14 l S
+204 450 m 200.64 456.14 l S
+0.87 0.94 0.96 rg 116.0 428 m 204 450.0 l 292.0 428 l 204 406.0 l h f
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 151.26 425 Tm (Two sessions recorded?) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+292 428 m 350 428 l 350 587 l 329 587 l S [] 0 d
+329 587 m 335.14 583.64 l S
+329 587 m 335.14 590.36 l S
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 363 445 Tm (No: record another) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 406 m 204 388 l S [] 0 d
+204 388 m 207.36 394.14 l S
+204 388 m 200.64 394.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 213 394 Tm (Yes) Tj ET
+0.92 0.96 0.97 rg 79 349 250 39 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 89 373 Tm (Owner | Select baseline and candidate) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 89 359 Tm (API loads both summaries for comparison.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 349 m 204 336 l S [] 0 d
+204 336 m 207.36 342.14 l S
+204 336 m 200.64 342.14 l S
+0.87 0.94 0.96 rg 70.0 312 m 204 336.0 l 338.0 312 l 204 288.0 l h f
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 118.0 309 Tm (Same origin and usable CPU/RAM data?) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+338 312 m 369 312 l S [] 0 d
+369 312 m 362.86 315.36 l S
+369 312 m 362.86 308.64 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 344 319 Tm (No) Tj ET
+0.92 0.96 0.97 rg 369 286 190 47 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 379 318 Tm (Dashboard | Explain incompatibility) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 379 304 Tm (Prompt the owner to choose another pair.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+464 333 m 464 368 l 329 368 l S [] 0 d
+329 368 m 335.14 364.64 l S
+329 368 m 335.14 371.36 l S
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 288 m 204 274 l S [] 0 d
+204 274 m 207.36 280.14 l S
+204 274 m 200.64 280.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 214 279 Tm (Yes) Tj ET
+0.87 0.94 0.96 rg 72.0 250 m 204 274.0 l 336.0 250 l 204 226.0 l h f
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 120.25 247 Tm (Comparable power and valid intervals?) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 226 m 204 198 l S [] 0 d
+204 198 m 207.36 204.14 l S
+204 198 m 200.64 204.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 214 211 Tm (Yes) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+336 250 m 448 250 l 448 198 l S [] 0 d
+448 198 m 451.36 204.14 l S
+448 198 m 444.64 204.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 350 256 Tm (No) Tj ET
+0.92 0.96 0.97 rg 68 151 272 47 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 78 183 Tm (Dashboard | Show resource and energy deltas) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 78 169 Tm (Include session duration and energy coverage.) Tj ET
+0.92 0.96 0.97 rg 350 151 196 47 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 360 183 Tm (Dashboard | Show resource deltas) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 360 169 Tm (Explain why energy is unavailable.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+204 151 m 204 141 l 298 141 l S [] 0 d
+298 141 m 291.86 144.36 l S
+298 141 m 291.86 137.64 l S
+0.30 0.43 0.49 RG 1 w [] 0 d
+448 151 m 448 141 l 314 141 l S [] 0 d
+314 141 m 320.14 137.64 l S
+314 141 m 320.14 144.36 l S
+0.06 0.23 0.33 rg 298 141 m 306 147 l 314 141 l 306 135 l h f
+0.30 0.43 0.49 RG 1 w [] 0 d
+306 135 m 306 128 l S [] 0 d
+306 128 m 309.36 134.14 l S
+306 128 m 302.64 134.14 l S
+0.06 0.23 0.33 rg 313 120 m 313 123.86599325 309.86599325 127 306 127 c 302.13400675 127 299 123.86599325 299 120 c 299 116.13400675 302.13400675 113 306 113 c 309.86599325 113 313 116.13400675 313 120 c f
+1 1 1 rg 311 120 m 311 122.76142375 308.76142375 125 306 125 c 303.23857625 125 301 122.76142375 301 120 c 301 117.23857625 303.23857625 115 306 115 c 308.76142375 115 311 117.23857625 311 120 c f
+0.06 0.23 0.33 rg 309 120 m 309 121.65685425 307.65685425 123 306 123 c 304.34314575 123 303 121.65685425 303 120 c 303 118.34314575 304.34314575 117 306 117 c 307.65685425 117 309 118.34314575 309 120 c f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 95 Tm (Session data is selected by device and capture time. Comparisons show candidate minus baseline. Energy requires) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 83 Tm (equivalent sources and scopes, with usable coverage in both sessions.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (1 / 2) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 5056
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 2  /  DESIGN PART 2  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (System architecture) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (7. Layered REST application  /  Author: Andres Sebastian Sanchez Quintero) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 650 Tm (Single-PC local deployment. The browser and collector use the REST API through the loopback) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 635 Tm (interface.) Tj ET
+0.92 0.96 0.97 rg 52 576 237 46 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 607 Tm (Windows collector | Python + psutil) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 593 Tm (Reads CPU/RAM and optional power.) Tj ET
+0.92 0.96 0.97 rg 323 576 237 46 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 333 607 Tm (Web dashboard | HTML + JavaScript) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 333 593 Tm (History, session controls, and comparisons.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+170 576 m 170 536 l S [] 0 d
+170 536 m 173.36 542.14 l S
+170 536 m 166.64 542.14 l S
+0.30 0.43 0.49 RG 1 w [] 0 d
+441 576 m 441 536 l S [] 0 d
+441 536 m 444.36 542.14 l S
+441 536 m 437.64 542.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 177 559 Tm (HTTP / JSON) Tj ET
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 177 547 Tm (POST telemetry batches) Tj ET
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 448 559 Tm (HTTP / JSON) Tj ET
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 448 547 Tm (Sessions and queries) Tj ET
+0.92 0.96 0.97 rg 52 490 508 46 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 521 Tm (Presentation | Spring Boot REST controllers) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 507 Tm (Checks request structure, maps HTTP responses, and delegates to application use cases.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+306 490 m 306 468 l S [] 0 d
+306 468 m 309.36 474.14 l S
+306 468 m 302.64 474.14 l S
+0.92 0.96 0.97 rg 52 416 508 52 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 453 Tm (Application | Java use cases and repository contracts) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 439 Tm (Manages sessions, authenticates collector requests, coordinates ingestion transactions, and queries history and) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 428 Tm (summaries.) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+197 416 m 197 386 l S [] 0 d
+197 386 m 200.36 392.14 l S
+197 386 m 193.64 392.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 70 397 Tm (Invokes domain rules) Tj ET
+0.92 0.96 0.97 rg 52 321 288 65 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 371 Tm (Domain | Java entities and rules) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 357 Tm (Device, ActivitySession, TelemetrySample, and EnergyCalculator.) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 346 Tm (Enforces session and measurement rules.) Tj ET
+0.92 0.96 0.97 rg 358 321 202 65 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 368 371 Tm (Infrastructure | PostgreSQL adapters) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 368 357 Tm (Implements repository contracts and handles) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 368 346 Tm (relational persistence.) Tj ET
+0.30 0.43 0.49 RG 1 w [4 3] 0 d
+450 386 m 450 416 l S [] 0 d
+450 416 m 446.64 409.86 l S
+450 416 m 453.36 409.86 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 455 397 Tm (Implements contracts) Tj ET
+0.30 0.43 0.49 RG 1 w [] 0 d
+459 321 m 459 283 l S [] 0 d
+459 283 m 462.36 289.14 l S
+459 283 m 455.64 289.14 l S
+BT /F2 8 Tf 0.06 0.23 0.33 rg 1 0 0 1 468 301 Tm (SQL via JDBC) Tj ET
+0.92 0.96 0.97 rg 358 226 202 57 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 368 268 Tm (PostgreSQL | Relational database) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 368 254 Tm (Stores devices, sessions, and telemetry) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 368 243 Tm (samples.) Tj ET
+BT /F1 10 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 198 Tm (Solid arrows show calls. The dashed arrow shows the adapter's dependency on application contracts. At runtime,) Tj ET
+BT /F1 10 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 184 Tm (the use cases reach PostgreSQL through those adapters.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 161 Tm (Implementation notes) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 144 Tm (The domain is independent of Spring Boot and PostgreSQL. The collector uses a per-device credential) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 129 Tm (held outside the repository. The API returns readings with source and scope when power data is) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 114 Tm (available.) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 86 Tm (Sources and tools. Workshop No. 2 course handout and the project's Workshop 1 and Workshop 2 design documents.) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 74 Tm (OpenAI Codex assisted with drafting and diagram layout.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (2 / 2) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000137 00000 n 
+0000000202 00000 n 
+0000000251 00000 n 
+0000000550 00000 n 
+0000006773 00000 n 
+0000007072 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+12180
+%%EOF
