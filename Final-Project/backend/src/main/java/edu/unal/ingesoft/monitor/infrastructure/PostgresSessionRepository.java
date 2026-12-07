@@ -56,7 +56,10 @@ public class PostgresSessionRepository implements SessionRepository {
                 SELECT s.id, s.label, s.started_at, s.ended_at, COUNT(t.sample_id) AS sample_count,
                        AVG(t.cpu_pct) AS avg_cpu, MAX(t.cpu_pct) AS peak_cpu,
                        AVG(t.ram_pct) AS avg_ram, MAX(t.ram_pct) AS peak_ram,
-                       AVG(t.gpu_pct) AS avg_gpu, MAX(t.gpu_pct) AS peak_gpu, COUNT(t.gpu_pct) AS gpu_sample_count
+                       AVG(t.gpu_pct) AS avg_gpu, MAX(t.gpu_pct) AS peak_gpu, COUNT(t.gpu_pct) AS gpu_sample_count,
+                       AVG(t.cpu_temp_c) AS avg_cpu_temp, MAX(t.cpu_temp_c) AS peak_cpu_temp,
+                       AVG(t.gpu_temp_c) AS avg_gpu_temp, MAX(t.gpu_temp_c) AS peak_gpu_temp,
+                       COUNT(t.cpu_temp_c) AS cpu_temp_count, COUNT(t.gpu_temp_c) AS gpu_temp_count
                 FROM activity_session s
                 LEFT JOIN telemetry_sample t ON t.device_id = s.device_id
                   AND t.captured_at >= s.started_at AND t.captured_at < s.ended_at
@@ -65,8 +68,10 @@ public class PostgresSessionRepository implements SessionRepository {
                 """, (row, index) -> new SessionStats(readSession(row, index), row.getLong("sample_count"),
                     new Metrics(row.getObject("avg_cpu", Double.class), row.getObject("peak_cpu", Double.class),
                         row.getObject("avg_ram", Double.class), row.getObject("peak_ram", Double.class),
-                        row.getObject("avg_gpu", Double.class), row.getObject("peak_gpu", Double.class)),
-                    row.getLong("gpu_sample_count")),
+                        row.getObject("avg_gpu", Double.class), row.getObject("peak_gpu", Double.class),
+                        row.getObject("avg_cpu_temp", Double.class), row.getObject("peak_cpu_temp", Double.class),
+                        row.getObject("avg_gpu_temp", Double.class), row.getObject("peak_gpu_temp", Double.class)),
+                    row.getLong("gpu_sample_count"), row.getLong("cpu_temp_count"), row.getLong("gpu_temp_count")),
                     deviceId, id).stream().findFirst();
     }
 

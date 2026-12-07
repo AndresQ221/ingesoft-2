@@ -9,6 +9,7 @@ from uuid import uuid4
 
 import psutil
 from amd_power import amd_sensor
+from temperature_snapshot import read_temperature
 
 
 def send_sample(url, token, sample):
@@ -47,10 +48,10 @@ def main():
     with amd_sensor() as sensor:
         print(f"Power source: {(sensor.source if sensor else None) or 'unavailable'}", flush=True)
         print(f"GPU usage: {'supported' if sensor and sensor.supports_usage else 'unavailable'}", flush=True)
-        collect(url, token, args, sensor)
+        collect(url, token, args, sensor, parser)
 
 
-def collect(url, token, args, sensor):
+def collect(url, token, args, sensor, parser):
     remaining = args.count
     while args.count == 0 or remaining > 0:
         cpu = psutil.cpu_percent(interval=args.interval)
@@ -62,7 +63,12 @@ def collect(url, token, args, sensor):
             "capturedAt": datetime.now(timezone.utc).isoformat(),
         }
         if sensor:
-            sample.update(sensor.read())
+            metrics = sensor.read(include_temperatures=True)
+            metrics.pop("gpuHotspotC", None)
+            sample.update(metrics)
+        cpu_temperature = read_temperature()
+        if cpu_temperature is not None:
+            sample["cpuTempC"] = cpu_temperature
         power = sample.get("power")
         try:
             result = send_sample(url, token, sample)

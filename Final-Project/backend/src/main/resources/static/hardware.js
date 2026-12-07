@@ -50,5 +50,7 @@ async function loadHardware() {
   }
 }
 
-hardwareRefresh.addEventListener("click", loadHardware);
-loadHardware();
+if (!demoMode) {
+  hardwareRefresh.addEventListener("click", loadHardware);
+  loadHardware();
+}

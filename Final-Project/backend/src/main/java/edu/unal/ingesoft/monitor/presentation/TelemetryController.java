@@ -32,6 +32,7 @@ public class TelemetryController {
         if (!MessageDigest.isEqual(ingestToken, authorization.getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Collector credential required.");
         }
+        DemoController.requireWritableDevice(deviceId);
         int inserted = telemetry.ingest(deviceId, samples);
         return new IngestResult(inserted, samples.size() - inserted);
     }

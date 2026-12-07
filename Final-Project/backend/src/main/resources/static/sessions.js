@@ -1,4 +1,4 @@
-const sessionUrl = "/api/v1/devices/local-pc/sessions";
+const sessionUrl = apiDevice + "/sessions";
 const startForm = document.querySelector("#start-session");
 const labelInput = document.querySelector("#session-label");
 const startButton = startForm.querySelector("button");
@@ -132,8 +132,17 @@ function showComparison({ baseline, candidate, difference, energy }) {
     difference?.[key] == null ? "Unavailable" : delta(difference[key])]);
   }
   rows.push(["GPU readings", baseline.gpuSampleCount, candidate.gpuSampleCount, "—"]);
+  for (const [label, key] of [["Average CPU temperature", "avgCpuTemp"], ["Peak CPU temperature", "peakCpuTemp"],
+    ["Average GPU temperature", "avgGpuTemp"], ["Peak GPU temperature", "peakGpuTemp"]]) {
+    const values = [baseline, candidate].map(session => session.metrics[key] == null
+      ? "Unavailable" : energyFormat.format(session.metrics[key]) + " °C");
+    const change = difference?.[key];
+    rows.push([label, ...values, change == null ? "Unavailable" : deltaFormat.format(change) + " °C"]);
+  }
+  rows.push(["CPU temperature readings", baseline.cpuTempSampleCount, candidate.cpuTempSampleCount, "—"],
+    ["GPU temperature readings", baseline.gpuTempSampleCount, candidate.gpuTempSampleCount, "—"]);
   rows.push(
-    ["Measured energy", energyCell(energy.baseline), energyCell(energy.candidate),
+    [demoMode ? "Synthetic energy" : "Measured energy", energyCell(energy.baseline), energyCell(energy.candidate),
       energy.differenceWh == null ? "Unavailable" : signedEnergyFormat.format(energy.differenceWh) + " Wh"],
     ["Power source and scope", energySource(energy.baseline), energySource(energy.candidate), "—"],
     ["Energy coverage", coverageFormat.format(energy.baseline.coverage), coverageFormat.format(energy.candidate.coverage), "—"],
@@ -176,4 +185,8 @@ compareForm.addEventListener("submit", async event => {
   }
 });
 
-loadSessions().catch(error => { sessionStatus.textContent = error.message; });
+loadSessions().then(() => {
+  if (demoMode && closedCount >= 2) compareForm.requestSubmit();
+}).catch(error => {
+  (demoMode ? comparisonStatus : sessionStatus).textContent = error.message;
+});

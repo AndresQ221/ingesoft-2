@@ -11,6 +11,7 @@ from ctypes import wintypes
 import psutil
 from amd_power import amd_sensor
 from cpu_temperature import CpuTemperatureSensor
+from temperature_snapshot import publish_temperature
 
 
 def readings(sensor, cpu_sensor):
@@ -84,6 +85,7 @@ class Overlay:
 
     def update_metrics(self):
         sample = readings(self.sensor, self.cpu_sensor)
+        publish_temperature(sample.get("cpuTempC"))
         power = sample.get("power")
         values = [
             (sample.get("cpuPct"), "%"), (sample.get("ramPct"), "%"), (sample.get("gpuPct"), "%"),

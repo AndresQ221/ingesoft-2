@@ -5,7 +5,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 public record TelemetrySample(UUID sampleId, Instant capturedAt, Double cpuPct, Double ramPct,
-                              PowerReading power, Double gpuPct) {
+                              PowerReading power, Double gpuPct, Double cpuTempC, Double gpuTempC) {
     public TelemetrySample {
         if (sampleId == null || capturedAt == null) {
             throw new IllegalArgumentException("Sample ID and capture time are required.");
@@ -19,6 +19,17 @@ public record TelemetrySample(UUID sampleId, Instant capturedAt, Double cpuPct, 
             validatePercentage(gpuPct);
             gpuPct = gpuPct == 0 ? 0.0 : gpuPct;
         }
+        cpuTempC = validatedTemperature(cpuTempC);
+        gpuTempC = validatedTemperature(gpuTempC);
+    }
+    private static Double validatedTemperature(Double value) {
+        if (value == null) {
+            return null;
+        }
+        if (!Double.isFinite(value) || value < -100 || value > 200) {
+            throw new IllegalArgumentException("Temperature must be in Celsius, between -100 and 200.");
+        }
+        return value == 0 ? 0.0 : value;
     }
 
     private static void validatePercentage(Double value) {

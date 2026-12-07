@@ -13,11 +13,14 @@ public interface SessionRepository {
     Optional<SessionStats> stats(String deviceId, UUID id);
     List<TimedPower> powerReadings(String deviceId, ActivitySession session);
 
-    record Metrics(Double avgCpu, Double peakCpu, Double avgRam, Double peakRam, Double avgGpu, Double peakGpu) {
+    record Metrics(Double avgCpu, Double peakCpu, Double avgRam, Double peakRam, Double avgGpu, Double peakGpu,
+                   Double avgCpuTemp, Double peakCpuTemp, Double avgGpuTemp, Double peakGpuTemp) {
         Metrics differenceFrom(Metrics baseline) {
             return new Metrics(avgCpu - baseline.avgCpu, peakCpu - baseline.peakCpu,
                     avgRam - baseline.avgRam, peakRam - baseline.peakRam,
-                    delta(avgGpu, baseline.avgGpu), delta(peakGpu, baseline.peakGpu));
+                    delta(avgGpu, baseline.avgGpu), delta(peakGpu, baseline.peakGpu),
+                    delta(avgCpuTemp, baseline.avgCpuTemp), delta(peakCpuTemp, baseline.peakCpuTemp),
+                    delta(avgGpuTemp, baseline.avgGpuTemp), delta(peakGpuTemp, baseline.peakGpuTemp));
         }
 
         private static Double delta(Double candidate, Double baseline) {
@@ -25,5 +28,6 @@ public interface SessionRepository {
         }
     }
 
-    record SessionStats(ActivitySession session, long sampleCount, Metrics metrics, long gpuSampleCount) {}
+    record SessionStats(ActivitySession session, long sampleCount, Metrics metrics, long gpuSampleCount,
+                        long cpuTempSampleCount, long gpuTempSampleCount) {}
 }

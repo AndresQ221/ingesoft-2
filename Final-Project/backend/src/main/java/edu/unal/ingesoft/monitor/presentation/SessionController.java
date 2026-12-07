@@ -21,11 +21,13 @@ public class SessionController {
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public ActivitySession start(@PathVariable String deviceId, @RequestBody StartSession request) {
+        DemoController.requireWritableDevice(deviceId);
         return sessions.start(deviceId, request.label());
     }
 
     @PatchMapping("/{id}/close")
     public ActivitySession close(@PathVariable String deviceId, @PathVariable UUID id) {
+        DemoController.requireWritableDevice(deviceId);
         return sessions.close(deviceId, id);
     }
 

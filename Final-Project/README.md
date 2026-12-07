@@ -6,6 +6,14 @@ Course project for Software Engineering II.
 
 The project proposes a web application that records PC resource usage, stores measurements in a relational database, and lets the user compare activity sessions. Energy calculations depend on the availability and scope of a power reading.
 
+## Evaluate the synthetic demo
+
+1. With an empty local PostgreSQL database, follow the Java and backend setup steps below. Use your own database credentials and collector token.
+2. Start Spring Boot and open [the synthetic demo](http://127.0.0.1:8080/demo). The backend seeds two fixed sessions at startup. The demo works without the collector, overlay, or hardware sensors.
+3. Review the usage and temperature charts. The first segment is **Reposo** (idle), and the second is **Juego** (gaming). Scroll to **Compare sessions** for the preselected comparison.
+
+Each session lasts four minutes. The expected synthetic GPU energy is **3 Wh** for Reposo and **11 Wh** for Juego, with full coverage and an **8 Wh** difference. The demo view only queries the read-only `demo-pc` device. The real collector continues writing to `local-pc`, and the demo skips hardware inventory.
+
 ## Run the local CPU and RAM monitor
 
 The first increment collects real CPU and RAM readings, stores them through a Spring Boot REST API, and charts recent samples in the browser.
@@ -40,6 +48,14 @@ The overlay reads CPU and RAM usage locally through psutil. With the optional AM
 3. Under **Compare sessions**, choose the baseline and candidate and select **Compare**. The dashboard shows duration, readings, average and peak CPU and RAM, and the candidate-minus-baseline difference in percentage points.
 
 Samples belong to a session when they were captured on the same device from the start time (inclusive) to the end time (exclusive). A session without readings shows unavailable metrics.
+
+### Temperature history
+
+The collector stores available Ryzen and GPU temperatures in PostgreSQL as `cpuTempC` and `gpuTempC`. The dashboard includes a Celsius chart and compares average and peak values, valid reading counts, and differences for both sensors. Older samples and periods without a sensor appear as unavailable and are excluded from temperature averages.
+
+Keep the administrator-launched overlay and the collector running to record Ryzen temperature. The collector uses the latest local SDK reading shared by the overlay and drops it when it becomes stale. GPU temperature is captured directly by the collector. Readings remain in the local database.
+
+Real CPU temperature currently uses the AMD Ryzen Master Monitoring SDK. An Intel CPU would need a separate Windows sensor provider. A candidate is the [LibreHardwareMonitor library](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor#readme), integrated into a local helper that selects the processor's **CPU Package** sensor in Celsius when available. This path is planned and requires validation on an Intel PC. The same `cpuTempC` field and dashboard labels can serve both providers.
 
 ### Optional AMD power telemetry
 

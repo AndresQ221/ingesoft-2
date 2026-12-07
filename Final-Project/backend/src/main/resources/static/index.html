@@ -13,8 +13,16 @@
   <main>
     <header>
       <h1>PC Resource Monitor</h1>
-      <p>CPU, memory, and GPU usage on this PC</p>
-      <a href="#hardware-heading">PC components</a>
+      <p id="dashboard-subtitle">CPU, memory, and GPU usage on this PC</p>
+      <nav class="dashboard-links" aria-label="Dashboard">
+        <a id="hardware-link" href="#hardware-heading">PC components</a>
+        <a id="demo-link" href="/demo">Try the synthetic demo</a>
+        <a id="live-link" href="/" hidden>Return to the local monitor</a>
+      </nav>
+      <p id="demo-notice" class="demo-notice" hidden>
+        <strong>Synthetic data.</strong> Reposo (idle) is the first four-minute session. Juego (gaming) is the second.
+        This view uses only the demo device.
+      </p>
     </header>
     <section aria-labelledby="history-heading">
       <div class="toolbar">
@@ -32,6 +40,15 @@
       </div>
       <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU, RAM, and GPU usage over time"></svg>
       <p id="status" role="status">Loading readings…</p>
+    </section>
+    <section aria-labelledby="temperature-heading">
+      <h2 id="temperature-heading">Temperature history</h2>
+      <div class="legend">
+        <span class="cpu">CPU <strong id="cpu-temp">—</strong></span>
+        <span class="gpu">GPU <strong id="gpu-temp">—</strong></span>
+      </div>
+      <svg id="temperature-chart" viewBox="0 0 760 320" role="img" aria-label="CPU and GPU temperature in Celsius over time"></svg>
+      <p id="temperature-status" role="status">Loading temperature readings…</p>
     </section>
     <section aria-labelledby="session-heading">
       <h2 id="session-heading">Activity sessions</h2>
@@ -61,7 +78,7 @@
         </table>
       </div>
     </section>
-    <section aria-labelledby="hardware-heading">
+    <section id="hardware-section" aria-labelledby="hardware-heading">
       <div class="toolbar">
         <h2 id="hardware-heading">PC components</h2>
         <button id="hardware-refresh" type="button">Refresh components</button>

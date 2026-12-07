@@ -1,4 +1,4 @@
-# Workshop 2 · Design artifacts and system modeling
+# Delivery 2 · Design artifacts and system modeling
 
 **Project:** PC Resource and Energy Monitor
 
