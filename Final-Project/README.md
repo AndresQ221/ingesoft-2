@@ -47,6 +47,8 @@ The overlay reads CPU and RAM usage locally through psutil. With the optional AM
 2. Repeat for another activity, such as `Gaming`. Only one session can be active at a time.
 3. Under **Compare sessions**, choose the baseline and candidate and select **Compare**. The dashboard shows duration, readings, average and peak CPU and RAM, and the candidate-minus-baseline difference in percentage points.
 
+In **Session detail**, select a saved or active session and choose **Show timeline** to view usage, temperatures and sensor power. Comparisons show both timelines on the same scale, with the baseline solid and the candidate dashed. Each starts at elapsed time **0:00**. A shorter session ends at its own duration. Missing readings remain gaps, and power is displayed in watts for the recorded sensor scope.
+
 Samples belong to a session when they were captured on the same device from the start time (inclusive) to the end time (exclusive). A session without readings shows unavailable metrics.
 
 ### Temperature history
@@ -68,6 +70,7 @@ Each power sample includes watts, source, and measurement scope. The comparison 
 | Session endpoint | Behavior |
 | --- | --- |
 | `GET /api/v1/devices/local-pc/sessions` | Lists saved sessions, most recent first. |
+| `GET /api/v1/devices/local-pc/sessions/{id}/timeline` | Returns session metadata, duration, and the ordered samples in its capture window. An open session returns a snapshot. |
 | `POST /api/v1/devices/local-pc/sessions` | Opens a session using a JSON body such as `{"label":"Idle"}`. |
 | `PATCH /api/v1/devices/local-pc/sessions/{id}/close` | Closes a session. Retrying preserves its original end time. |
 | `GET /api/v1/devices/local-pc/sessions/comparison?baselineId=…&candidateId=…` | Summarizes and compares two distinct closed sessions. |

@@ -10,6 +10,7 @@ public interface SessionRepository {
     Optional<ActivitySession> start(String deviceId, String label);
     Optional<ActivitySession> close(String deviceId, UUID id);
     List<ActivitySession> list(String deviceId);
+    Optional<ActivitySession> find(String deviceId, UUID id);
     Optional<SessionStats> stats(String deviceId, UUID id);
     List<TimedPower> powerReadings(String deviceId, ActivitySession session);
 

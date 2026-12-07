@@ -42,6 +42,11 @@ public class SessionController {
         return sessions.compare(deviceId, baselineId, candidateId);
     }
 
+    @GetMapping("/{id}/timeline")
+    public SessionService.Timeline timeline(@PathVariable String deviceId, @PathVariable UUID id) {
+        return sessions.timeline(deviceId, id);
+    }
+
     @ExceptionHandler(SessionService.MissingResource.class)
     ProblemDetail missing() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Device or session not found.");

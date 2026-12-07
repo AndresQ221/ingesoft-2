@@ -21,6 +21,14 @@ function addSvg(target, tag, attributes, label) {
 }
 
 function draw(target, samples, series, ticks, unit) {
+  const times = samples.map(sample => Date.parse(sample.capturedAt));
+  const start = times[0] ?? 0;
+  const end = times.at(-1) ?? start;
+  const labels = times.length ? [...new Set([start, end])] : [];
+  drawTracks(target, [{ samples, times }], series, ticks, unit, start, end, labels, time => formatTime.format(time));
+}
+
+function drawTracks(target, tracks, series, ticks, unit, start, end, labels, labelTime) {
   target.replaceChildren();
   const add = (tag, attributes, label) => addSvg(target, tag, attributes, label);
   const bounds = { left: 64, right: 732, top: 20, bottom: 280 };
@@ -31,31 +39,39 @@ function draw(target, samples, series, ticks, unit) {
     add("line", { x1: bounds.left, x2: bounds.right, y1: y(tick), y2: y(tick), stroke: "#dde6e3" });
     add("text", { x: 52, y: y(tick) + 5, "text-anchor": "end" }, tick + unit);
   }
-  if (!samples.length) return;
-
-  const times = samples.map(sample => Date.parse(sample.capturedAt));
-  const start = times[0];
-  const end = times.at(-1);
   const x = time => end === start ? bounds.left
     : bounds.left + (time - start) / (end - start) * (bounds.right - bounds.left);
-  add("text", { x: bounds.left, y: 306 }, formatTime.format(start));
-  if (end !== start) {
-    add("text", { x: bounds.right, y: 306, "text-anchor": "end" }, formatTime.format(end));
+  for (const time of labels) {
+    const anchor = time === start ? "start" : time === end ? "end" : "middle";
+    add("text", { x: x(time), y: 306, "text-anchor": anchor }, labelTime(time));
   }
+  for (const track of tracks) drawTrack(add, track, series, x, y);
+}
+
+function drawTrack(add, { samples, times, dash }, series, x, y) {
   for (const [key, color] of series) {
     const path = [];
     for (const [i, time] of times.entries()) {
       const value = samples[i][key];
       if (value == null) continue;
-      const isolatedBefore = samples[i - 1]?.[key] == null || time - times[i - 1] > 30000;
-      const isolatedAfter = samples[i + 1]?.[key] == null || times[i + 1] - time > 30000;
+      const isolatedBefore = !connects(samples[i - 1], samples[i], key) || time - times[i - 1] > 30000;
+      const isolatedAfter = !connects(samples[i], samples[i + 1], key) || times[i + 1] - time > 30000;
       path.push((isolatedBefore ? "M" : "L") + x(time) + " " + y(value));
       if ((isolatedBefore && isolatedAfter) || i === times.length - 1) {
         add("circle", { cx: x(time), cy: y(value), r: 3.5, fill: color });
       }
     }
-    if (path.length) add("path", { d: path.join(" "), stroke: color, fill: "none", "stroke-width": 2.5 });
+    if (path.length) {
+      const attrs = { d: path.join(" "), stroke: color, fill: "none", "stroke-width": 2.5 };
+      if (dash) attrs["stroke-dasharray"] = dash;
+      add("path", attrs);
+    }
   }
+}
+
+function connects(first, second, key) {
+  if (first?.[key] == null || second?.[key] == null) return false;
+  return key !== "watts" || (first.power.source === second.power.source && first.power.scope === second.power.scope);
 }
 
 function drawTemperature(samples) {

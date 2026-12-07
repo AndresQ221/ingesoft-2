@@ -6,6 +6,7 @@ import edu.unal.ingesoft.monitor.domain.TelemetrySample;
 import edu.unal.ingesoft.monitor.domain.PowerReading;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
@@ -64,6 +65,17 @@ public class PostgresTelemetryRepository implements TelemetryRepository {
                     WHERE device_id = ? ORDER BY captured_at DESC, sample_id DESC LIMIT ?
                 ) recent ORDER BY captured_at, sample_id
                 """, this::readSample, deviceId, limit);
+    }
+
+    @Override
+    public List<TelemetrySample> between(String deviceId, Instant start, Instant end) {
+        return jdbc.query("""
+                SELECT sample_id, captured_at, cpu_pct, ram_pct, power_w, power_source, power_scope,
+                       gpu_pct, cpu_temp_c, gpu_temp_c
+                FROM telemetry_sample
+                WHERE device_id = ? AND captured_at >= ? AND captured_at < ?
+                ORDER BY captured_at, sample_id
+                """, this::readSample, deviceId, start.atOffset(ZoneOffset.UTC), end.atOffset(ZoneOffset.UTC));
     }
 
     private TelemetrySample readSample(ResultSet row, int index) throws SQLException {

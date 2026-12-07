@@ -51,6 +51,13 @@ public class PostgresSessionRepository implements SessionRepository {
     }
 
     @Override
+    public Optional<ActivitySession> find(String deviceId, UUID id) {
+        return jdbc.query("""
+                SELECT id, label, started_at, ended_at FROM activity_session WHERE device_id = ? AND id = ?
+                """, this::readSession, deviceId, id).stream().findFirst();
+    }
+
+    @Override
     public Optional<SessionStats> stats(String deviceId, UUID id) {
         return jdbc.query("""
                 SELECT s.id, s.label, s.started_at, s.ended_at, COUNT(t.sample_id) AS sample_count,

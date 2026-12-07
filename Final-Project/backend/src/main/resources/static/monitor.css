@@ -37,6 +37,13 @@ button:disabled { cursor: default; opacity: .55; }
 .table-container { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { border-bottom: 1px solid #d3dfdb; padding: .65rem; text-align: left; }
+.session-charts { margin-top: 1.25rem; }
+.session-chart { margin: 1rem 0 0; }
+.session-chart + .session-chart { border-top: 1px solid #d3dfdb; padding-top: 1rem; }
+.session-chart figcaption { font-weight: 600; }
+.session-chart svg { display: block; width: 100%; }
+.session-chart svg text { fill: #425757; font-size: 14px; }
+.timeline-key { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; margin: .3rem 0; }
 .hardware-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .75rem; }
 .hardware-card { padding: 1rem; border: 1px solid #d3dfdb; border-radius: 8px; overflow-wrap: anywhere; }
 .hardware-card p { margin: .35rem 0 .7rem; }

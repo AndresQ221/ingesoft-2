@@ -12,8 +12,15 @@ const baselineSelect = document.querySelector("#baseline");
 const candidateSelect = document.querySelector("#candidate");
 const comparisonStatus = document.querySelector("#comparison-status");
 const comparisonResult = document.querySelector("#comparison-result");
+const comparisonCharts = document.querySelector("#comparison-charts");
+const detailForm = document.querySelector("#session-detail-form");
+const detailSelect = document.querySelector("#detail-session");
+const detailButton = detailForm.querySelector("button");
+const detailStatus = document.querySelector("#detail-status");
+const detailCharts = document.querySelector("#detail-charts");
 let activeId;
 let closedCount = 0;
+let detailRequest = 0;
 
 async function sessionRequest(path = "", options) {
   const response = await fetch(sessionUrl + path, { cache: "no-store", ...options });
@@ -26,6 +33,18 @@ async function sessionRequest(path = "", options) {
 
 async function loadSessions() {
   const sessions = await sessionRequest();
+  const previousDetail = detailSelect.value;
+  detailSelect.replaceChildren();
+  if (!sessions.length) detailSelect.add(new Option("No sessions available", ""));
+  for (const session of sessions) {
+    const time = new Date(session.startedAt).toLocaleString();
+    detailSelect.add(new Option(session.label + " · " + time + (session.endedAt ? "" : " · Active"), session.id));
+  }
+  detailSelect.disabled = detailButton.disabled = !sessions.length;
+  if (sessions.some(session => session.id === previousDetail)) detailSelect.value = previousDetail;
+  detailCharts.hidden = true;
+  detailStatus.textContent = sessions.length ? "Choose a session to view its timeline." : "No sessions available.";
+  detailRequest++;
   const active = sessions.find(session => !session.endedAt);
   const closed = sessions.filter(session => session.endedAt);
   activeId = active?.id;
@@ -56,6 +75,32 @@ async function loadSessions() {
     comparisonStatus.textContent = closedCount < 2 ? "Close two sessions to compare them." : "Choose two different sessions.";
   }
 }
+
+function timelineFor(id) {
+  return sessionRequest("/" + encodeURIComponent(id) + "/timeline");
+}
+
+detailSelect.addEventListener("change", () => {
+  detailRequest++;
+  detailCharts.hidden = true;
+  detailStatus.textContent = "Select Show timeline to view this session.";
+});
+
+detailForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const current = ++detailRequest;
+  detailCharts.hidden = true;
+  detailStatus.textContent = "Loading timeline…";
+  try {
+    const timeline = await timelineFor(detailSelect.value);
+    if (current !== detailRequest) return;
+    renderTimelines(detailCharts, [timeline]);
+    detailStatus.textContent = timeline.session.label + " · " + timeline.samples.length +
+      " readings · Elapsed time from session start" + (timeline.session.endedAt ? "." : " (active session snapshot).");
+  } catch (error) {
+    if (current === detailRequest) detailStatus.textContent = error.message;
+  }
+});
 
 startForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -166,6 +211,7 @@ function showComparison({ baseline, candidate, difference, energy }) {
 compareForm.addEventListener("submit", async event => {
   event.preventDefault();
   comparisonResult.hidden = true;
+  comparisonCharts.hidden = true;
   if (baselineSelect.value === candidateSelect.value) {
     comparisonStatus.textContent = "Choose two different sessions.";
     return;
@@ -174,8 +220,14 @@ compareForm.addEventListener("submit", async event => {
   baselineSelect.disabled = true;
   candidateSelect.disabled = true;
   try {
-    const params = new URLSearchParams({ baselineId: baselineSelect.value, candidateId: candidateSelect.value });
-    showComparison(await sessionRequest("/comparison?" + params));
+    const baselineId = baselineSelect.value;
+    const candidateId = candidateSelect.value;
+    const params = new URLSearchParams({ baselineId, candidateId });
+    const [comparison, baseline, candidate] = await Promise.all([
+      sessionRequest("/comparison?" + params), timelineFor(baselineId), timelineFor(candidateId),
+    ]);
+    showComparison(comparison);
+    renderTimelines(comparisonCharts, [baseline, candidate]);
   } catch (error) {
     comparisonStatus.textContent = error.message;
   } finally {

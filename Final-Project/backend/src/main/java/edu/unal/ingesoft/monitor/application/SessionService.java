@@ -4,6 +4,9 @@ import edu.unal.ingesoft.monitor.application.SessionRepository.Metrics;
 import edu.unal.ingesoft.monitor.application.SessionRepository.SessionStats;
 import edu.unal.ingesoft.monitor.domain.ActivitySession;
 import edu.unal.ingesoft.monitor.domain.EnergyCalculator;
+import edu.unal.ingesoft.monitor.domain.TelemetrySample;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -34,6 +37,14 @@ public class SessionService {
     public List<ActivitySession> list(String deviceId) {
         requireDevice(deviceId);
         return sessions.list(deviceId);
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public Timeline timeline(String deviceId, UUID id) {
+        ActivitySession session = sessions.find(deviceId, id).orElseThrow(MissingResource::new);
+        Instant end = session.endedAt() == null ? Instant.now() : session.endedAt();
+        long durationMs = Math.max(0, Duration.between(session.startedAt(), end).toMillis());
+        return new Timeline(session, durationMs, devices.between(deviceId, session.startedAt(), end));
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -68,6 +79,7 @@ public class SessionService {
     }
 
     public record Comparison(SessionStats baseline, SessionStats candidate, Metrics difference, EnergyComparison energy) {}
+    public record Timeline(ActivitySession session, long durationMs, List<TelemetrySample> samples) {}
     public record EnergyComparison(EnergyCalculator.Result baseline, EnergyCalculator.Result candidate, Double differenceWh) {}
     public static class MissingResource extends RuntimeException {}
     public static class SessionConflict extends RuntimeException {

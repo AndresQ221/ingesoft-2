@@ -6,6 +6,7 @@
   <title>PC Resource Monitor</title>
   <link rel="stylesheet" href="/monitor.css">
   <script src="/monitor.js" defer></script>
+  <script src="/session-charts.js" defer></script>
   <script src="/sessions.js" defer></script>
   <script src="/hardware.js" defer></script>
 </head>
@@ -62,6 +63,15 @@
       </div>
       <p id="session-status" role="status"></p>
     </section>
+    <section aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Session detail</h2>
+      <form id="session-detail-form">
+        <label>Session <select id="detail-session" required></select></label>
+        <button type="submit" disabled>Show timeline</button>
+      </form>
+      <p id="detail-status" role="status">Choose a session to view its timeline.</p>
+      <div id="detail-charts" class="session-charts" hidden></div>
+    </section>
     <section aria-labelledby="comparison-heading">
       <h2 id="comparison-heading">Compare sessions</h2>
       <form id="compare-sessions">
@@ -77,6 +87,7 @@
           <tbody id="comparison-rows"></tbody>
         </table>
       </div>
+      <div id="comparison-charts" class="session-charts" hidden></div>
     </section>
     <section id="hardware-section" aria-labelledby="hardware-heading">
       <div class="toolbar">
