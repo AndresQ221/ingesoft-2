@@ -23,6 +23,10 @@ The first increment collects real CPU and RAM readings, stores them through a Sp
 
 The API listens only on loopback. The dashboard refreshes every five seconds.
 
+## Inspect PC components
+
+On Windows, **PC components** lists the detected CPU, graphics, memory, drives, motherboard, and operating system. Expand **Technical specifications** on a card for the fields reported by Windows. The loopback API reads them on request and excludes serial numbers. The inventory is not saved to PostgreSQL.
+
 ## Record and compare activity sessions
 
 1. Keep the collector running. In **Activity sessions**, enter a name such as `Idle` and select **Start session**. Let it record several samples before selecting **End session**.

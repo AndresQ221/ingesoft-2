@@ -35,3 +35,12 @@ button:disabled { cursor: default; opacity: .55; }
 .table-container { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { border-bottom: 1px solid #d3dfdb; padding: .65rem; text-align: left; }
+.hardware-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: .75rem; }
+.hardware-card { padding: 1rem; border: 1px solid #d3dfdb; border-radius: 8px; overflow-wrap: anywhere; }
+.hardware-card p { margin: .35rem 0 .7rem; }
+.hardware-card h3 { font-size: 1.05rem; margin: .25rem 0; }
+.hardware-category { color: var(--cpu); font-size: .85rem; font-weight: 600; }
+.hardware-card summary { color: var(--cpu); cursor: pointer; }
+.hardware-card dl { margin-bottom: 0; }
+.hardware-card dt { font-weight: 600; margin-top: .45rem; }
+.hardware-card dd { margin: .1rem 0 0; }

@@ -7,12 +7,14 @@
   <link rel="stylesheet" href="/monitor.css">
   <script src="/monitor.js" defer></script>
   <script src="/sessions.js" defer></script>
+  <script src="/hardware.js" defer></script>
 </head>
 <body>
   <main>
     <header>
       <h1>PC Resource Monitor</h1>
       <p>CPU, memory, and GPU usage on this PC</p>
+      <a href="#hardware-heading">PC components</a>
     </header>
     <section aria-labelledby="history-heading">
       <div class="toolbar">
@@ -58,6 +60,14 @@
           <tbody id="comparison-rows"></tbody>
         </table>
       </div>
+    </section>
+    <section aria-labelledby="hardware-heading">
+      <div class="toolbar">
+        <h2 id="hardware-heading">PC components</h2>
+        <button id="hardware-refresh" type="button">Refresh components</button>
+      </div>
+      <p id="hardware-status" role="status"></p>
+      <div id="hardware-parts" class="hardware-grid"></div>
     </section>
   </main>
 </body>
