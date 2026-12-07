@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 import psutil
+from amd_power import amd_sensor
 
 
 def send_sample(url, token, sample):
@@ -43,19 +44,31 @@ def main():
         parser.error("Set MONITOR_INGEST_TOKEN before starting the collector.")
     port = os.environ.get("MONITOR_PORT", "8080")
     url = f"http://127.0.0.1:{port}/api/v1/devices/local-pc/samples"
+    with amd_sensor() as sensor:
+        print(f"Power source: {sensor.source if sensor else 'unavailable'}", flush=True)
+        collect(url, token, args, sensor)
+
+
+def collect(url, token, args, sensor):
     remaining = args.count
     while args.count == 0 or remaining > 0:
+        cpu = psutil.cpu_percent(interval=args.interval)
+        ram = psutil.virtual_memory().percent
         sample = {
             "sampleId": str(uuid4()),
-            "cpuPct": psutil.cpu_percent(interval=args.interval),
-            "ramPct": psutil.virtual_memory().percent,
+            "cpuPct": cpu,
+            "ramPct": ram,
             "capturedAt": datetime.now(timezone.utc).isoformat(),
         }
+        power = sensor.read() if sensor else None
+        if power is not None:
+            sample["power"] = power
         try:
             result = send_sample(url, token, sample)
         except (URLError, TimeoutError) as error:
             parser.exit(1, f"Failed to send telemetry: {error}\n")
-        print(f"{sample['capturedAt']}  CPU {sample['cpuPct']}%  RAM {sample['ramPct']}%  {result}", flush=True)
+        power_text = f"{power['watts']:g} W" if power is not None else "unavailable"
+        print(f"{sample['capturedAt']}  CPU {cpu}%  RAM {ram}%  Power {power_text}  {result}", flush=True)
         remaining -= 1
 
 

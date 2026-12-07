@@ -3,6 +3,7 @@ package edu.unal.ingesoft.monitor.application;
 import edu.unal.ingesoft.monitor.application.SessionRepository.Metrics;
 import edu.unal.ingesoft.monitor.application.SessionRepository.SessionStats;
 import edu.unal.ingesoft.monitor.domain.ActivitySession;
+import edu.unal.ingesoft.monitor.domain.EnergyCalculator;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class SessionService {
     private final SessionRepository sessions;
     private final TelemetryRepository devices;
+    private final EnergyCalculator energyCalculator = new EnergyCalculator();
 
     public SessionService(SessionRepository sessions, TelemetryRepository devices) {
         this.sessions = sessions;
@@ -43,7 +45,12 @@ public class SessionService {
         SessionStats candidate = closedSession(deviceId, candidateId);
         Metrics difference = baseline.sampleCount() == 0 || candidate.sampleCount() == 0
                 ? null : candidate.metrics().differenceFrom(baseline.metrics());
-        return new Comparison(baseline, candidate, difference);
+        EnergyCalculator.Result baselineEnergy = energyCalculator.calculate(
+                baseline.session(), sessions.powerReadings(deviceId, baseline.session()));
+        EnergyCalculator.Result candidateEnergy = energyCalculator.calculate(
+                candidate.session(), sessions.powerReadings(deviceId, candidate.session()));
+        return new Comparison(baseline, candidate, difference,
+                new EnergyComparison(baselineEnergy, candidateEnergy, candidateEnergy.differenceFrom(baselineEnergy)));
     }
 
     private SessionStats closedSession(String deviceId, UUID id) {
@@ -60,7 +67,8 @@ public class SessionService {
         }
     }
 
-    public record Comparison(SessionStats baseline, SessionStats candidate, Metrics difference) {}
+    public record Comparison(SessionStats baseline, SessionStats candidate, Metrics difference, EnergyComparison energy) {}
+    public record EnergyComparison(EnergyCalculator.Result baseline, EnergyCalculator.Result candidate, Double differenceWh) {}
     public static class MissingResource extends RuntimeException {}
     public static class SessionConflict extends RuntimeException {
         public SessionConflict(String message) {

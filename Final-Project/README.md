@@ -31,6 +31,14 @@ The API listens only on loopback. The dashboard refreshes every five seconds.
 
 Samples belong to a session when they were captured on the same device from the start time (inclusive) to the end time (exclusive). A session without readings shows unavailable metrics.
 
+### Optional AMD power telemetry
+
+On a PC with a compatible AMD driver, install the optional [AMD ADLX Python binding](https://pypi.org/project/amd-adlx/) with `python -m pip install amd-adlx==1.0.3` in the collector's Python environment, then restart the collector. Its startup message identifies the source it detected. The collector prefers GPU board power when supported and otherwise uses the AMD GPU power metric. Both measure a graphics component. Whole-PC energy requires a compatible meter at the outlet.
+
+Each power sample includes watts, source, and measurement scope. The comparison integrates adjacent readings from the same source and scope, clips them to the session boundaries, and excludes intervals longer than 30 seconds. The result is measured-interval energy in Wh, alongside its percentage of session time covered. Sessions without usable intervals show **Unavailable**, and the energy difference requires matching sources and scope.
+
+Run `mvn -f Final-Project/backend/pom.xml test` from the repository root. The energy tests use synthetic values to verify boundary interpolation, gaps and missing readings, unavailable energy, and source compatibility. They require neither a GPU nor a database.
+
 | Session endpoint | Behavior |
 | --- | --- |
 | `GET /api/v1/devices/local-pc/sessions` | Lists saved sessions, most recent first. |

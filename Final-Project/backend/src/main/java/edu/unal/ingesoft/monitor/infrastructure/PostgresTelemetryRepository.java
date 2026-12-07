@@ -3,6 +3,7 @@ package edu.unal.ingesoft.monitor.infrastructure;
 import edu.unal.ingesoft.monitor.application.TelemetryRepository;
 import edu.unal.ingesoft.monitor.application.TelemetryService.SampleConflict;
 import edu.unal.ingesoft.monitor.domain.TelemetrySample;
+import edu.unal.ingesoft.monitor.domain.PowerReading;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
@@ -28,17 +29,20 @@ public class PostgresTelemetryRepository implements TelemetryRepository {
 
     @Override
     public boolean insert(String deviceId, TelemetrySample sample) {
+        PowerReading power = sample.power();
         int inserted = jdbc.update("""
-                INSERT INTO telemetry_sample (device_id, sample_id, captured_at, cpu_pct, ram_pct)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO telemetry_sample (device_id, sample_id, captured_at, cpu_pct, ram_pct,
+                    power_w, power_source, power_scope)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (device_id, sample_id) DO NOTHING
                 """, deviceId, sample.sampleId(), sample.capturedAt().atOffset(ZoneOffset.UTC),
-                sample.cpuPct(), sample.ramPct());
+                sample.cpuPct(), sample.ramPct(), power == null ? null : power.watts(),
+                power == null ? null : power.source(), power == null ? null : power.scope().name());
         if (inserted == 1) {
             return true;
         }
         TelemetrySample existing = jdbc.queryForObject("""
-                SELECT sample_id, captured_at, cpu_pct, ram_pct FROM telemetry_sample
+                SELECT sample_id, captured_at, cpu_pct, ram_pct, power_w, power_source, power_scope FROM telemetry_sample
                 WHERE device_id = ? AND sample_id = ?
                 """, this::readSample, deviceId, sample.sampleId());
         if (!sample.equals(existing)) {
@@ -51,7 +55,8 @@ public class PostgresTelemetryRepository implements TelemetryRepository {
     public List<TelemetrySample> latest(String deviceId, int limit) {
         return jdbc.query("""
                 SELECT * FROM (
-                    SELECT sample_id, captured_at, cpu_pct, ram_pct FROM telemetry_sample
+                    SELECT sample_id, captured_at, cpu_pct, ram_pct, power_w, power_source, power_scope
+                    FROM telemetry_sample
                     WHERE device_id = ? ORDER BY captured_at DESC, sample_id DESC LIMIT ?
                 ) recent ORDER BY captured_at, sample_id
                 """, this::readSample, deviceId, limit);
@@ -60,6 +65,12 @@ public class PostgresTelemetryRepository implements TelemetryRepository {
     private TelemetrySample readSample(ResultSet row, int index) throws SQLException {
         return new TelemetrySample(row.getObject("sample_id", UUID.class),
                 row.getObject("captured_at", OffsetDateTime.class).toInstant(),
-                row.getDouble("cpu_pct"), row.getDouble("ram_pct"));
+                row.getDouble("cpu_pct"), row.getDouble("ram_pct"), readPower(row));
+    }
+
+    static PowerReading readPower(ResultSet row) throws SQLException {
+        Double watts = row.getObject("power_w", Double.class);
+        return watts == null ? null : new PowerReading(watts, row.getString("power_source"),
+                PowerReading.Scope.valueOf(row.getString("power_scope")));
     }
 }

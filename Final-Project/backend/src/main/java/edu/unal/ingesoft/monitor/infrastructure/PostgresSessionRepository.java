@@ -2,9 +2,12 @@ package edu.unal.ingesoft.monitor.infrastructure;
 
 import edu.unal.ingesoft.monitor.application.SessionRepository;
 import edu.unal.ingesoft.monitor.domain.ActivitySession;
+import edu.unal.ingesoft.monitor.domain.EnergyCalculator;
+import edu.unal.ingesoft.monitor.domain.EnergyCalculator.TimedPower;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -62,6 +65,19 @@ public class PostgresSessionRepository implements SessionRepository {
                     new Metrics(row.getObject("avg_cpu", Double.class), row.getObject("peak_cpu", Double.class),
                         row.getObject("avg_ram", Double.class), row.getObject("peak_ram", Double.class))),
                     deviceId, id).stream().findFirst();
+    }
+
+    @Override
+    public List<TimedPower> powerReadings(String deviceId, ActivitySession session) {
+        return jdbc.query("""
+                SELECT captured_at, power_w, power_source, power_scope FROM telemetry_sample
+                WHERE device_id = ? AND captured_at BETWEEN ? AND ?
+                ORDER BY captured_at, sample_id
+                """, (row, index) -> new TimedPower(
+                    row.getObject("captured_at", OffsetDateTime.class).toInstant(),
+                    PostgresTelemetryRepository.readPower(row)), deviceId,
+                    session.startedAt().minus(EnergyCalculator.MAX_GAP).atOffset(ZoneOffset.UTC),
+                    session.endedAt().plus(EnergyCalculator.MAX_GAP).atOffset(ZoneOffset.UTC));
     }
 
     private ActivitySession readSession(ResultSet row, int index) throws SQLException {

@@ -101,7 +101,21 @@ function duration(session) {
   return Math.floor(seconds / 60) + "m " + seconds % 60 + "s";
 }
 
-function showComparison({ baseline, candidate, difference }) {
+const energyFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3 });
+const signedEnergyFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 3, signDisplay: "exceptZero" });
+const coverageFormat = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
+const scopeLabels = { GPU: "GPU", GPU_BOARD: "GPU board", WHOLE_PC: "Whole PC" };
+
+function energyCell(result) {
+  return result.wattHours == null ? "Unavailable" : energyFormat.format(result.wattHours) + " Wh";
+}
+
+function energySource(result) {
+  if (result.scope) return scopeLabels[result.scope] + " · " + result.source;
+  return result.unavailableReason === "MIXED_SOURCES" ? "Multiple measurement sources" : "No valid power intervals";
+}
+
+function showComparison({ baseline, candidate, difference, energy }) {
   document.querySelector("#baseline-title").textContent = baseline.session.label;
   document.querySelector("#candidate-title").textContent = candidate.session.label;
   const rows = [
@@ -112,6 +126,12 @@ function showComparison({ baseline, candidate, difference }) {
     ["Average RAM", "avgRam"], ["Peak RAM", "peakRam"]]) {
     rows.push([label, percentage(baseline.metrics[key]), percentage(candidate.metrics[key]), delta(difference?.[key])]);
   }
+  rows.push(
+    ["Measured energy", energyCell(energy.baseline), energyCell(energy.candidate),
+      energy.differenceWh == null ? "Unavailable" : signedEnergyFormat.format(energy.differenceWh) + " Wh"],
+    ["Power source and scope", energySource(energy.baseline), energySource(energy.candidate), "—"],
+    ["Energy coverage", coverageFormat.format(energy.baseline.coverage), coverageFormat.format(energy.candidate.coverage), "—"],
+  );
   const body = document.querySelector("#comparison-rows");
   body.replaceChildren();
   for (const [label, ...cells] of rows) {
@@ -124,7 +144,7 @@ function showComparison({ baseline, candidate, difference }) {
   }
   comparisonResult.hidden = false;
   comparisonStatus.textContent = difference
-    ? "Difference = candidate minus baseline, in percentage points (pp)."
+    ? "Differences show candidate minus baseline. CPU and RAM use percentage points (pp). Energy in Wh covers only valid intervals."
     : "At least one session has no readings. Record a session with the collector running to get a difference.";
 }
 

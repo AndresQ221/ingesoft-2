@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
-public record TelemetrySample(UUID sampleId, Instant capturedAt, Double cpuPct, Double ramPct) {
+public record TelemetrySample(UUID sampleId, Instant capturedAt, Double cpuPct, Double ramPct, PowerReading power) {
     public TelemetrySample {
         if (sampleId == null || capturedAt == null) {
             throw new IllegalArgumentException("Sample ID and capture time are required.");

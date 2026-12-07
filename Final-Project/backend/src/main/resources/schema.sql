@@ -31,3 +31,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS one_open_session_per_device
 
 CREATE INDEX IF NOT EXISTS sessions_by_device_and_start
     ON activity_session (device_id, started_at DESC, id DESC);
+
+ALTER TABLE telemetry_sample
+    ADD COLUMN IF NOT EXISTS power_w double precision,
+    ADD COLUMN IF NOT EXISTS power_source text,
+    ADD COLUMN IF NOT EXISTS power_scope text;
