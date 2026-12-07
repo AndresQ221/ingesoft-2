@@ -12,9 +12,23 @@ permissions:
 
 jobs:
   test:
-    name: Backend tests (Java 21)
+    name: Backend tests (Java 21 + PostgreSQL)
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: pc_monitor_test
+          POSTGRES_USER: monitor_test
+          POSTGRES_PASSWORD: synthetic-ci-password
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U monitor_test -d pc_monitor_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: Final-Project/backend
@@ -31,4 +45,8 @@ jobs:
           cache: maven
           cache-dependency-path: Final-Project/backend/pom.xml
       - name: Run backend tests
+        env:
+          MONITOR_TEST_DB_URL: jdbc:postgresql://127.0.0.1:${{ job.services.postgres.ports[5432] }}/pc_monitor_test
+          MONITOR_TEST_DB_USER: monitor_test
+          MONITOR_TEST_DB_PASSWORD: synthetic-ci-password
         run: mvn --batch-mode --no-transfer-progress test

@@ -79,7 +79,9 @@ Each power sample includes watts, source, and measurement scope. The comparison 
 
 Run `mvn -f Final-Project/backend/pom.xml test` from the repository root. The energy tests use synthetic values to verify boundary interpolation, gaps and missing readings, unavailable energy, and source compatibility. They require neither a GPU nor a database.
 
-[Backend CI](https://github.com/AndresQ221/ingesoft-2/actions/workflows/ci.yml) runs the same Maven test suite with Java 21 on a GitHub-hosted Ubuntu runner for pushes to `main` and pull requests targeting `main`. It can also be started manually from the Actions page. The job uses the checked-in test fixtures and runs independently of any local telemetry, hardware inventory, or credentials.
+[Backend CI](https://github.com/AndresQ221/ingesoft-2/actions/workflows/ci.yml) runs with Java 21 and a disposable PostgreSQL service on a GitHub-hosted Ubuntu runner for pushes to `main` and pull requests targeting `main`. It can also be started manually. The integration tests start the real Spring Boot API against that database and submit synthetic readings. They check that session start is inclusive and session end is exclusive, validate averages and peaks with partially missing sensor data, and verify that the demo is isolated and read-only.
+
+To run the integration tests locally, set `MONITOR_TEST_DB_URL`, `MONITOR_TEST_DB_USER`, and `MONITOR_TEST_DB_PASSWORD` for an empty, disposable PostgreSQL database and run the same Maven command. Without the test database URL, Maven runs the unit tests only. CI uses test-only credentials and synthetic fixtures.
 
 ## Deliveries
 
