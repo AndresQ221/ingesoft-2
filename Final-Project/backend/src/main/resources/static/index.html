@@ -6,6 +6,7 @@
   <title>PC Resource Monitor</title>
   <link rel="stylesheet" href="/monitor.css">
   <script src="/monitor.js" defer></script>
+  <script src="/sessions.js" defer></script>
 </head>
 <body>
   <main>
@@ -28,6 +29,34 @@
       </div>
       <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU and RAM readings over time"></svg>
       <p id="status" role="status">Loading readings…</p>
+    </section>
+    <section aria-labelledby="session-heading">
+      <h2 id="session-heading">Activity sessions</h2>
+      <form id="start-session">
+        <label>Session name <input id="session-label" name="label" maxlength="80" placeholder="e.g. Idle or Gaming" required></label>
+        <button type="submit" disabled>Start session</button>
+      </form>
+      <div id="active-session" hidden>
+        <p id="active-summary"></p>
+        <button id="end-session" type="button">End session</button>
+      </div>
+      <p id="session-status" role="status"></p>
+    </section>
+    <section aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Compare sessions</h2>
+      <form id="compare-sessions">
+        <label>Baseline <select id="baseline" required></select></label>
+        <label>Candidate <select id="candidate" required></select></label>
+        <button type="submit" disabled>Compare</button>
+      </form>
+      <p id="comparison-status" role="status">Close two sessions to compare them.</p>
+      <div class="table-container" id="comparison-result" hidden>
+        <table>
+          <thead><tr><th scope="col">Metric</th><th scope="col" id="baseline-title">Baseline</th>
+            <th scope="col" id="candidate-title">Candidate</th><th scope="col">Difference</th></tr></thead>
+          <tbody id="comparison-rows"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 </body>

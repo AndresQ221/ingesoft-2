@@ -23,6 +23,21 @@ The first increment collects real CPU and RAM readings, stores them through a Sp
 
 The API listens only on loopback. The dashboard refreshes every five seconds.
 
+## Record and compare activity sessions
+
+1. Keep the collector running. In **Activity sessions**, enter a name such as `Idle` and select **Start session**. Let it record several samples before selecting **End session**.
+2. Repeat for another activity, such as `Gaming`. Only one session can be active at a time.
+3. Under **Compare sessions**, choose the baseline and candidate and select **Compare**. The dashboard shows duration, readings, average and peak CPU and RAM, and the candidate-minus-baseline difference in percentage points.
+
+Samples belong to a session when they were captured on the same device from the start time (inclusive) to the end time (exclusive). A session without readings shows unavailable metrics.
+
+| Session endpoint | Behavior |
+| --- | --- |
+| `GET /api/v1/devices/local-pc/sessions` | Lists saved sessions, most recent first. |
+| `POST /api/v1/devices/local-pc/sessions` | Opens a session using a JSON body such as `{"label":"Idle"}`. |
+| `PATCH /api/v1/devices/local-pc/sessions/{id}/close` | Closes a session. Retrying preserves its original end time. |
+| `GET /api/v1/devices/local-pc/sessions/comparison?baselineId=…&candidateId=…` | Summarizes and compares two distinct closed sessions. |
+
 ## Deliveries
 
 | Delivery | Start here | Status |

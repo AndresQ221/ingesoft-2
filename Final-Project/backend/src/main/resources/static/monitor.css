@@ -21,3 +21,15 @@ select { font: inherit; padding: .35rem; }
 #chart { display: block; width: 100%; }
 #chart text { fill: #425757; font-size: 14px; }
 #status { margin-bottom: 0; min-height: 1.5em; }
+
+section + section { margin-top: 1rem; }
+[hidden] { display: none !important; }
+form { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+form label { display: grid; gap: .3rem; min-width: 0; }
+input, button { font: inherit; padding: .35rem .6rem; }
+form select { max-width: min(18rem, 75vw); }
+button { color: white; background: var(--cpu); border: 1px solid var(--cpu); border-radius: 4px; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #d3dfdb; padding: .65rem; text-align: left; }

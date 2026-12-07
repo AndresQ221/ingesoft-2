@@ -17,3 +17,17 @@ CREATE INDEX IF NOT EXISTS telemetry_by_device_and_time
 
 INSERT INTO device (id, name) VALUES ('local-pc', 'Local PC')
 ON CONFLICT (id) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS activity_session (
+    id uuid PRIMARY KEY,
+    device_id varchar(64) NOT NULL REFERENCES device(id),
+    label varchar(80) NOT NULL CHECK (btrim(label) <> ''),
+    started_at timestamptz NOT NULL,
+    ended_at timestamptz CHECK (ended_at > started_at)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS one_open_session_per_device
+    ON activity_session (device_id) WHERE ended_at IS NULL;
+
+CREATE INDEX IF NOT EXISTS sessions_by_device_and_start
+    ON activity_session (device_id, started_at DESC, id DESC);
