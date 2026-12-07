@@ -4,7 +4,21 @@ Course project for Software Engineering II.
 
 **Author:** Andres Sebastian Sanchez Quintero
 
-The project proposes a web application that records PC resource usage, stores measurements in a relational database, and lets the user compare activity sessions. Energy calculations depend on the availability and scope of a power reading.
+The application records PC telemetry in PostgreSQL and compares activity sessions in a web dashboard. Energy calculations depend on the availability and scope of a power reading.
+
+## Final submission
+
+| Evaluation item | Evidence |
+| --- | --- |
+| Final report in English | [Final-Project-Report.pdf](Final-Project-Report.pdf) |
+| Running application and synthetic evaluation | [Launch and evaluation instructions](#evaluate-the-synthetic-demo) |
+| REST contract and interactive Swagger UI | [API walkthrough](#try-the-api-in-swagger-ui) · [OpenAPI specification](backend/src/main/resources/static/openapi.yaml) |
+| Layered design and two patterns | [Report page 2](Final-Project-Report.pdf#page=2) |
+| Relational database | [Schema](backend/src/main/resources/schema.sql) · [Synthetic fixture](backend/src/main/resources/data.sql) |
+| Backend tests and CI evidence | [Test instructions](#backend-tests-and-continuous-integration) · [Verified CI run](https://github.com/AndresQ221/ingesoft-2/actions/runs/47827266274) |
+| Critical evaluation and references | [Report page 6](Final-Project-Report.pdf#page=6) |
+
+`backend/` contains the Spring Boot REST API, dashboard, database scripts, and tests. `collector/` contains the Python telemetry collector and Windows overlay. The earlier proposal and workshop evidence are indexed from the [course repository README](../README.md).
 
 ## Evaluate the synthetic demo
 

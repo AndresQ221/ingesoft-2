@@ -2,6 +2,12 @@
 
 Proyecto final de Andres Sebastian Sanchez Quintero.
 
+## Entrega final · PC Resource and Energy Monitor
+
+- [Informe técnico final en inglés](Final-Project/Final-Project-Report.pdf)
+- [Índice de evaluación e instrucciones](Final-Project/README.md#final-submission)
+- [Evidencia de pruebas en GitHub Actions](https://github.com/AndresQ221/ingesoft-2/actions/workflows/ci.yml)
+
 ## Avance de implementación · Monitor de CPU y RAM
 
 - [Código e instrucciones para ejecutar el monitor en tu PC](Final-Project/README.md#run-the-local-cpu-and-ram-monitor)

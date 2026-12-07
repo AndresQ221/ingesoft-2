@@ -1,0 +1,521 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (PC Resource and Energy Monitor \055 Final Technical Report)
+/Author (Andres Sebastian Sanchez Quintero)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 6
+/Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 15 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3453
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (PC Resource and Energy Monitor) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (Final technical report  /  Andres Sebastian Sanchez Quintero) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (1. Objective and scope) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 633 Tm (Capture real resource measurements on a Windows PC, retain the history in PostgreSQL, and help the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 618 Tm (owner compare activity sessions such as idle and gaming.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 598 Tm (The system pairs a local telemetry collector and optional in-game overlay with a browser dashboard and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 583 Tm (a layered Spring Boot REST API. Software Engineering II, Computer Engineering Program, Universidad) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 568 Tm (Nacional de Colombia.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 539 Tm (Implemented capabilities) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 521 Tm (Record CPU, RAM, GPU utilization, and supported temperatures. Capture GPU power and estimate) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 506 Tm (energy over covered session intervals.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 486 Tm (Start and close named sessions. Inspect usage, temperature, and power in a session timeline. Compare) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 471 Tm (statistics and charts aligned to elapsed time 0:00.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 451 Tm (Inspect a Windows hardware inventory and display live metrics in a borderless-game overlay. The API) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 436 Tm (and dashboard run on loopback.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 407 Tm (Reproducible evaluation) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 389 Tm (The read-only demo initializes a separate synthetic device with two fixed four-minute sessions: Reposo) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 374 Tm (and Juego. The dashboard shows both timelines and their comparison without a live collector, hardware) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 359 Tm (sensors, or personal records.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 339 Tm (Expected result: 3 Wh for Reposo and 11 Wh for Juego, with an 8 Wh difference and full energy) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 324 Tm (coverage. The fixture supplies 50 chart points. Each session contains 24 samples under its half-open) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 309 Tm (interval, plus a boundary sample used for energy integration.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 280 Tm (Report navigation) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 262 Tm (Page 2: architecture and design patterns. Page 3: data model and API. Page 4: setup and evaluation) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 247 Tm (walkthrough. Page 5: tests and GitHub Actions evidence. Page 6: critical evaluation and references.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (1 / 6) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 4485
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Architecture and design) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (2. Layered backend, object-oriented design, and patterns) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+0.94 0.97 0.98 rg 52 590 245 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 636 Tm (Windows collector and overlay) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 622 Tm (Python, psutil, AMD ADLX, and optional Ryzen SDK.) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 613 Tm (Collector sends batches to REST.) Tj ET
+0.94 0.97 0.98 rg 315 590 245 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 325 636 Tm (Browser dashboard) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 325 622 Tm (HTML, CSS, JavaScript, SVG charts. Sends session) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 325 613 Tm (and history requests to REST.) Tj ET
+0.29 0.36 0.41 RG 1 w 174 590 m 174 570 l S
+170 575 m 174 570 l 178 575 l S
+0.29 0.36 0.41 RG 1 w 438 590 m 438 570 l S
+434 575 m 438 570 l 442 575 l S
+0.94 0.97 0.98 rg 52 508 508 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 554 Tm (Presentation | Spring Boot controllers) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 540 Tm (TelemetryController and SessionController translate HTTP requests into application calls. DemoController serves the) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 531 Tm (synthetic view.) Tj ET
+0.29 0.36 0.41 RG 1 w 306 508 m 306 489 l S
+302 494 m 306 489 l 310 494 l S
+0.94 0.97 0.98 rg 52 427 508 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 473 Tm (Application | Services and repository interfaces) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 459 Tm (TelemetryService coordinates batch writes. SessionService loads timelines and compares sessions through repository) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 450 Tm (interfaces.) Tj ET
+0.29 0.36 0.41 RG 1 w 174 427 m 174 405 l S
+170 410 m 174 405 l 178 410 l S
+0.29 0.36 0.41 RG 1 w 438 427 m 438 405 l S
+434 410 m 438 405 l 442 410 l S
+0.94 0.97 0.98 rg 52 343 245 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 62 389 Tm (Domain | Java records and rules) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 375 Tm (ActivitySession, TelemetrySample, PowerReading, and) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 62 366 Tm (EnergyCalculator.) Tj ET
+0.94 0.97 0.98 rg 315 343 245 62 re f
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 325 389 Tm (Infrastructure | PostgreSQL persistence) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 325 375 Tm (PostgresTelemetryRepository and) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 325 366 Tm (PostgresSessionRepository implement application) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 325 357 Tm (contracts via JDBC.) Tj ET
+0.29 0.36 0.41 RG 1 w 438 343 m 438 322 l S
+434 327 m 438 322 l 442 327 l S
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 320 306 Tm (PostgreSQL: device, activity_session, telemetry_sample) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 275 Tm (Repository pattern) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 257 Tm (TelemetryRepository and SessionRepository expose domain-oriented persistence operations to the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 242 Tm (application. Their PostgreSQL implementations map rows to domain objects and own the SQL. Services) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 227 Tm (are constructed with repository interfaces.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 198 Tm (Adapter pattern) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 180 Tm (The collector's AmdSensor adapts ADLX capabilities and values to optional telemetry fields. The) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 165 Tm (collector sends the same REST sample shape with or without AMD metrics. CpuTemperatureSensor) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 150 Tm (separately adapts the installed Ryzen SDK output to a numeric Celsius value.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 121 Tm (Object-oriented rules are encapsulated in the sample and power records, and the EnergyCalculator) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 106 Tm (owns interval integration independently of HTTP and SQL.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (2 / 6) Tj ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 3828
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Data model and REST API) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (3. PostgreSQL structure, validation, and endpoint map) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (device) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 634 Tm (id is the primary key. local-pc holds observed data, and demo-pc holds the synthetic fixture.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 608 Tm (activity_session) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 591 Tm (UUID primary key; device foreign key, label, start, and nullable end. A partial unique index enforces at) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 576 Tm (most one active session per device. A closed session has end > start.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 550 Tm (telemetry_sample) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 533 Tm (Primary key \(device_id, sample_id\). Contains UTC capture time, CPU and RAM usage, optional GPU) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 518 Tm (usage and temperatures, and optional power, source, and scope. The index on device and capture time) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 503 Tm (supports timeline reads.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 477 Tm (Samples belong to a session by device and capture time in [start, end\). An active session's timeline) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 462 Tm (uses the current server time as its upper bound.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 435 Tm (API resources) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 418 Tm (The device-specific routes use the prefix /api/v1/devices/{deviceId}.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 395 Tm (GET /samples) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 395 Tm (Latest samples in capture order, with a limit of 1 to 600.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 376 Tm (POST /samples) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 376 Tm (Authenticated batch ingestion. Identical replays count as duplicates.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 357 Tm (GET /sessions) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 357 Tm (List open and closed sessions. Use demo-pc for synthetic reads.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 338 Tm (POST /sessions) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 338 Tm (Start a named session.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 319 Tm (PATCH /sessions/{id}/close) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 319 Tm (End a session. Repeating preserves the original end time.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 300 Tm (GET /sessions/{id}/timeline) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 300 Tm (Get the session, elapsed duration, and ordered readings.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 281 Tm (GET /sessions/comparison) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 281 Tm (Compare two closed sessions with baselineId and candidateId.) Tj ET
+BT /F2 9 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 262 Tm (GET /demo) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 263 262 Tm (Open the synthetic dashboard. This route is outside the API prefix.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 239 Tm (Swagger UI is served at /swagger-ui.html. The full OpenAPI contract at /openapi.yaml documents) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 224 Tm (response examples, field units, and status codes.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (3 / 6) Tj ET
+endstream
+endobj
+10 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 11 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 3505
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Setup and evaluation) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (4. Build, run, and reproduce results without hardware) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (Start the backend) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 633 Tm (Use Java 21, Maven 3.9, and a local PostgreSQL database with a user that can create tables. Point the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 618 Tm (service at an empty database for demo evaluation. Set MONITOR_DB_URL, MONITOR_DB_USER,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 603 Tm (MONITOR_DB_PASSWORD, and MONITOR_INGEST_TOKEN in the backend environment.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 583 Tm (The default database URL is jdbc:postgresql://127.0.0.1:55432/pc_monitor and the default user is) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 568 Tm (monitor. Supply your own password and token. From the repository root run:) Tj ET
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 60 539 Tm (mvn -f Final-Project/backend/pom.xml spring-boot:run) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 515 Tm (Run the synthetic walkthrough) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 497 Tm (Open http://127.0.0.1:8080/demo and inspect the usage and temperature history. Under Session detail) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 482 Tm (select Reposo or Juego to see the three metric charts. The comparison is preselected, with the baseline) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 467 Tm (solid and the candidate dashed.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 447 Tm (Open http://127.0.0.1:8080/swagger-ui.html. In Try it out, use demo-pc to list samples and sessions,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 432 Tm (then execute the comparison with the prefilled identifiers. Confirm 3 Wh, 11 Wh, and an 8 Wh) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 417 Tm (difference.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 388 Tm (Capture real data on a Windows PC) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 370 Tm (In a second terminal, set the same MONITOR_INGEST_TOKEN. Install the collector requirements with) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 355 Tm (python -m pip install -r Final-Project/collector/requirements.txt, then run python) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 340 Tm (Final-Project/collector/collect.py.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 320 Tm (Open http://127.0.0.1:8080/. Start a named session, leave the collector running, and close the session) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 305 Tm (when finished. Record a second session to compare.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 285 Tm (Optional GPU telemetry uses the AMD ADLX binding. For Ryzen CPU temperature, install the AMD) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 270 Tm (Ryzen Master Monitoring SDK and run python Final-Project/collector/overlay.py from an administrator) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 255 Tm (terminal. Keep the overlay running while recording Ryzen temperatures.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (4 / 6) Tj ET
+endstream
+endobj
+12 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 13 0 R
+/Annots [ 14 0 R ]
+>>
+endobj
+13 0 obj
+<<
+/Length 2922
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Verification and CI) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (5. Automated checks and reproducible evidence) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (Unit tests | EnergyCalculatorTest) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 634 Tm (Four tests cover interpolation at session boundaries, long gaps and missing values, unavailable energy,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 619 Tm (and incompatible scopes or sources.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 593 Tm (Integration tests | PostgresSessionsTest) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 576 Tm (Three tests start the real Spring Boot HTTP API with a disposable PostgreSQL database. They submit) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 561 Tm (synthetic samples to check session boundaries, expected averages and peaks, missing-temperature) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 546 Tm (handling, read-only demo data, and cross-device isolation.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 520 Tm (Continuous integration | Backend CI) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 503 Tm (GitHub Actions runs Maven with Java 21 on a GitHub-hosted Ubuntu runner. A health-checked) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 488 Tm (PostgreSQL 18 service uses a disposable database and test-only credentials. Pushes to main and pull) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 473 Tm (requests targeting main trigger the workflow. It can also be dispatched manually.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 447 Tm (Verified run | December 7, 2026) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 430 Tm (The recorded Backend CI run passed with Java 21 and PostgreSQL. The previous integration run) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 415 Tm (confirmed seven tests, zero failures, zero errors, and zero skips.) Tj ET
+BT /F2 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 389 Tm (View successful GitHub Actions run 47827266274) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 361 Tm (Run the tests locally) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 343 Tm (Run mvn -f Final-Project/backend/pom.xml test from the repository root. For the integration suite, set) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 328 Tm (MONITOR_TEST_DB_URL, MONITOR_TEST_DB_USER, and MONITOR_TEST_DB_PASSWORD) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 313 Tm (for an empty disposable PostgreSQL database. The test suite never needs real readings.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (5 / 6) Tj ET
+endstream
+endobj
+14 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/P 12 0 R
+/Rect [ 52 386 300 400 ]
+/H /I
+/Border [ 2 2 2 ]
+/A <<
+/S /URI
+/URI (https\072\057\057github\056com\057AndresQ221\057ingesoft\0552\057actions\057runs\05747827266274)
+>>
+>>
+endobj
+15 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 16 0 R
+/Annots [ 17 0 R 18 0 R 19 0 R 20 0 R ]
+>>
+endobj
+16 0 obj
+<<
+/Length 3391
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  FINAL PROJECT  /  SOFTWARE ENGINEERING II  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Critical evaluation) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (6. Results, limitations, and references) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (Strengths) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 634 Tm (The end-to-end path is testable with deterministic fixture data. A real-device run has the same) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 619 Tm (dashboard flow, and elapsed-time alignment makes sessions of different lengths interpretable. Schema) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 604 Tm (constraints, token-protected ingestion, and replay handling preserve data consistency.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 578 Tm (Measurement interpretation) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 561 Tm (Power readings identify their source and scope. Adjacent compatible samples are integrated with the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 546 Tm (trapezoidal rule within session boundaries and converted from watt-seconds to Wh. Gaps longer than 30) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 531 Tm (seconds are excluded. Coverage is integrated time divided by session duration.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 505 Tm (Limitations) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 488 Tm (GPU energy is a component result. Whole-PC energy requires a compatible external meter. Ryzen CPU) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 473 Tm (temperature requires the AMD SDK and the administrator-launched overlay. Intel package temperature) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 458 Tm (remains unimplemented. The overlay targets borderless windowed mode on Windows. The monitor is) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 443 Tm (intended for loopback use.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 417 Tm (Future work) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 400 Tm (Validate an Intel package-temperature provider, add a whole-PC meter adapter, and introduce) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 385 Tm (downsampling for longer sessions while preserving temperature and power peaks.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 359 Tm (References and authoring tools) Tj ET
+BT /F1 10 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 341 Tm (1. L. M. Olarte \(2026\). Final Project Definition and Delivery. UNAL course handout.) Tj ET
+BT /F1 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 324 Tm (2. AMD GPUOpen. AMD Device Library eXtra and GPU performance metrics.) Tj ET
+BT /F1 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 307 Tm (3. AMD. Ryzen Master Monitoring SDK.) Tj ET
+BT /F1 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 290 Tm (4. GitHub Docs. Creating PostgreSQL service containers.) Tj ET
+BT /F1 10 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 273 Tm (5. Project evidence. Workshops 1 and 2, source code, and OpenAPI contract.) Tj ET
+BT /F1 10 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 256 Tm (OpenAI Codex assisted with implementation, documentation, and verification.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (6 / 6) Tj ET
+endstream
+endobj
+17 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/P 15 0 R
+/Rect [ 52 321 465 335 ]
+/H /I
+/Border [ 2 2 2 ]
+/A <<
+/S /URI
+/URI (https\072\057\057gpuopen\056com\057manuals\057adlx\057adlx\055sdk\055references\057adlx\055interfaces\057performance\055monitoring\057iadlxgpumetrics\057)
+>>
+>>
+endobj
+18 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/P 15 0 R
+/Rect [ 52 304 465 318 ]
+/H /I
+/Border [ 2 2 2 ]
+/A <<
+/S /URI
+/URI (https\072\057\057www\056amd\056com\057en\057developer\057ryzen\055master\055monitoring\055sdk\056html)
+>>
+>>
+endobj
+19 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/P 15 0 R
+/Rect [ 52 287 465 301 ]
+/H /I
+/Border [ 2 2 2 ]
+/A <<
+/S /URI
+/URI (https\072\057\057docs\056github\056com\057en\057actions\057tutorials\057use\055containerized\055services\057create\055postgresql\055service\055containers)
+>>
+>>
+endobj
+20 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/P 15 0 R
+/Rect [ 52 270 465 284 ]
+/H /I
+/Border [ 2 2 2 ]
+/A <<
+/S /URI
+/URI (https\072\057\057github\056com\057AndresQ221\057ingesoft\0552)
+>>
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000166 00000 n 
+0000000258 00000 n 
+0000000307 00000 n 
+0000000606 00000 n 
+0000004111 00000 n 
+0000004410 00000 n 
+0000008947 00000 n 
+0000009246 00000 n 
+0000013126 00000 n 
+0000013427 00000 n 
+0000016985 00000 n 
+0000017305 00000 n 
+0000020280 00000 n 
+0000020509 00000 n 
+0000020850 00000 n 
+0000024294 00000 n 
+0000024581 00000 n 
+0000024816 00000 n 
+0000025103 00000 n 
+trailer
+<<
+/Size 21
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+25298
+%%EOF
