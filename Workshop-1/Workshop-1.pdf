@@ -1,0 +1,427 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Workshop 1 \055 PC Resource and Energy Monitor)
+/Author (Andres Sebastian Sanchez Quintero)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 5
+/Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 4094
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 1  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Requirements and project planning) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (PC Resource and Energy Monitor  |  Sole author: Andres Sebastian Sanchez Quintero) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (1. Scope and functional requirements) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 634 Tm (The web application helps a PC owner understand how resource use and energy change between) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 619 Tm (activities. A local collector sends timestamped readings from one Windows PC to a REST API.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 604 Tm (PostgreSQL stores the readings and the dashboard shows trends and session comparisons.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 578 Tm (Actors and operating scope) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 561 Tm (The PC owner operates the collector and uses the dashboard. The local collector is an external software) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 546 Tm (actor that submits samples. The maintainer prepares reproducible test data. One person can perform) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 531 Tm (both human roles. The initial deployment is local.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 505 Tm (FR-01 | Collect and store samples) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 488 Tm (Accept CPU and RAM readings from the collector and store them by device, capture time, and sample) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 473 Tm (ID. Validate each batch before saving and make identical retries idempotent.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 447 Tm (FR-02 | Manage activity sessions) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 430 Tm (Let the owner start, label, and end a session for the monitored PC. Persist its start and end times and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 415 Tm (allow only one active session per device.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 389 Tm (FR-03 | Show resource history) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 372 Tm (Filter CPU and RAM series by time range, present points in chronological order, and show gaps and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 357 Tm (empty ranges.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 331 Tm (FR-04 | Summarize and compare sessions) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 314 Tm (Show a session's duration and its average and peak CPU and RAM usage. Compare two sessions and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 299 Tm (report differences in the original units.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 273 Tm (FR-05 | Record and summarize energy) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 256 Tm (Record power in watts when a compatible source exists. Estimate energy in watt-hours for valid) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 241 Tm (intervals and report the source, measured scope, and coverage.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 215 Tm (FR-06 | Handle incomplete or incompatible data) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 198 Tm (Omit energy differences when data are unavailable or the sources or scopes are incompatible. Keep) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 183 Tm (resource comparisons available and explain the reason.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 157 Tm (FR-07 | Support reproducible demonstrations) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 140 Tm (Load a deterministic, labeled set of simulated readings and preserve its source separately from) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 125 Tm (observed telemetry throughout reports and comparisons.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (1 / 5) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 3830
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 1  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (Quality requirements) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (2. Non-functional requirements and verification) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (NFR-01 | Performance) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 634 Tm (The seven-day series query should complete within 2 seconds at the 95th percentile over 30 requests,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 619 Tm (using 60,480 samples at a 10-second cadence for one PC. Record the test hardware, query resolution,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 604 Tm (and measured times.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 578 Tm (NFR-02 | Usability) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 561 Tm (From the dashboard, a first-time user should be able to select a period and compare two existing) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 546 Tm (sessions in under 3 minutes without help. Verify with a guided scenario whose task goal is stated) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 531 Tm (without interface instructions.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 505 Tm (NFR-03 | Access and privacy) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 488 Tm (The local deployment binds its application to loopback. Ingestion requires a device credential held) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 473 Tm (outside version control. Verify that an absent or invalid credential is rejected and that the demo uses) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 458 Tm (synthetic data only.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 432 Tm (NFR-04 | Data integrity) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 415 Tm (A malformed sample causes the entire batch to be rejected. An identical retry leaves row counts) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 400 Tm (unchanged. A repeated identifier with different content causes a conflict and preserves the original) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 385 Tm (record. Verify with database integration tests.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 359 Tm (NFR-05 | Measurement transparency) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 342 Tm (Record capture times in UTC and display the chosen local time zone. Display units, provenance, and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 327 Tm (energy coverage. Verify that intervals over 30 seconds are excluded from integration at the proposed) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 312 Tm (10-second cadence.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 286 Tm (NFR-06 | Reproducibility and maintainability) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 269 Tm (A clean checkout should be able to apply database migrations and run backend tests through CI. Verify) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 254 Tm (this with an automated workflow and a documented local setup.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 223 Tm (Energy calculation rule) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 206 Tm (Integrate power linearly between consecutive readings from the same source and scope and convert) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 191 Tm (watt-seconds to watt-hours. Coverage is valid integrated time divided by session duration. For example,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 176 Tm (120 W over 10 seconds yields approximately 0.333 Wh if the power remains constant.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (2 / 5) Tj ET
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 3733
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 1  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (User stories) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (3. Acceptance criteria  /  Capture, sessions, and historical analysis) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (US-01 | Connect the local collector) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 635 Tm (FR-01 / NFR-03, NFR-04) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 622 Tm (As a PC owner, I want my collector to send CPU and RAM readings automatically so that I can) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 607 Tm (build a history.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 589 Tm (Given a registered collector with a valid credential, when it sends a valid batch, then the API stores) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 574 Tm (every sample with its capture time.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 556 Tm (Given an already stored batch, when the collector retries it unchanged, then the sample count stays) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 541 Tm (the same.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 510 Tm (US-02 | Label an activity session) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 494 Tm (FR-02) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 481 Tm (As a PC owner, I want to start and end a named session so that I can associate readings with an) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 466 Tm (activity.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 448 Tm (Given a monitored PC with no active session, when the owner starts and ends a session labeled) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 433 Tm (Gaming, then the session list shows Gaming with its recorded start and end times.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 402 Tm (US-03 | Explore resource history) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 386 Tm (FR-03 / NFR-01, NFR-02, NFR-05) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 373 Tm (As a PC owner, I want to filter the resource chart by date and metric so that I can inspect a) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 358 Tm (period of interest.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 340 Tm (Given recorded CPU and RAM readings, when the owner selects CPU and a time range, then the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 325 Tm (chart shows the matching CPU readings in time order and marks gaps.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 307 Tm (Given a range with no samples, when the owner applies that filter, then the dashboard shows an) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 292 Tm (empty-state message.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 261 Tm (US-04 | Compare resource use) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 245 Tm (FR-04 / NFR-02) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 232 Tm (As a PC owner, I want to compare two sessions so that I can see how an activity changes CPU) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 217 Tm (and RAM use.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 199 Tm (Given two completed sessions with readings, when the owner selects a baseline and a candidate,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 184 Tm (then the dashboard shows duration, average and peak usage, and candidate-minus-baseline) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 169 Tm (differences in the original units.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (3 / 5) Tj ET
+endstream
+endobj
+10 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 11 0 R
+>>
+endobj
+11 0 obj
+<<
+/Length 4233
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 1  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (User stories) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (3. Acceptance criteria  /  Energy, failure handling, and reproducibility) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 651 Tm (US-05 | Inspect energy and measurement scope) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 635 Tm (FR-05 / NFR-05) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 622 Tm (As a PC owner, I want to see energy and its measurement scope so that I can interpret the result) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 607 Tm (correctly.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 589 Tm (Given a 10-second session with matching power samples of 120 W at both boundaries, when the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 574 Tm (owner opens its summary, then it shows approximately 0.333 Wh, complete coverage, and the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 559 Tm (source and scope.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 528 Tm (US-06 | Compare readings with incomplete data) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 512 Tm (FR-06 / NFR-05) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 499 Tm (As a PC owner, I want the dashboard to explain unavailable energy results so that I can still) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 484 Tm (interpret the resource comparison.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 466 Tm (Given sessions with missing power data or incompatible scopes, when the owner compares them,) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 451 Tm (then the dashboard explains the unavailable energy difference and still shows CPU and RAM results.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 433 Tm (Given equivalent power sources and scopes with valid intervals, when the owner compares the) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 418 Tm (sessions, then it shows energy differences and coverage for both sessions.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 387 Tm (US-07 | Report rejected telemetry) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 371 Tm (FR-01 / NFR-03, NFR-04) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 358 Tm (As a PC owner, I want the collector to report rejected readings so that I can diagnose gaps.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 340 Tm (Given a malformed batch or an invalid credential, when the collector sends it, then the API rejects it) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 325 Tm (with a reason and stores no samples from the batch.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 294 Tm (US-08 | Run a reproducible demonstration) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 278 Tm (FR-07 / NFR-03) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 265 Tm (As a maintainer, I want a repeatable simulated dataset so that I can demonstrate the workflow) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 250 Tm (without relying on hardware.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 232 Tm (Given a clean demo database, when the maintainer loads the fixture and opens the comparison, then) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 217 Tm (the expected metrics appear and the dashboard labels both sessions as simulated.) Tj ET
+BT /F2 12 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 186 Tm (US-09 | Verify changes automatically) Tj ET
+BT /F1 9 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 170 Tm (NFR-04, NFR-06) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 157 Tm (As a maintainer, I want CI to run backend tests so that I can detect regressions before) Tj ET
+BT /F2 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 142 Tm (integration.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 124 Tm (Given a pull request, when CI starts, then it applies migrations to a test database, runs the backend) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 65 109 Tm (tests, and marks the check failed if a test fails.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (4 / 5) Tj ET
+endstream
+endobj
+12 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+/F2 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 13 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 5428
+>>
+stream
+BT /F2 10 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 748 Tm (SOFTWARE ENGINEERING II  /  WORKSHOP 1  /  2026-II) Tj ET
+BT /F2 26 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 713 Tm (User story map and releases) Tj ET
+BT /F1 11 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 690 Tm (4. Prioritized release slices  /  Read the workflow from left to right) Tj ET
+0.76 0.83 0.86 rg 52 675 508 1 re f
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 651 Tm (The columns group stories by user activity. The rows show release priority and the outcome that each) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 636 Tm (increment must demonstrate.) Tj ET
+0.06 0.23 0.33 rg 52 585 87 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 58 593 Tm (Release) Tj ET
+0.06 0.23 0.33 rg 140 585 91 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 146 593 Tm (Capture) Tj ET
+0.06 0.23 0.33 rg 232 585 65 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 238 593 Tm (Label) Tj ET
+0.06 0.23 0.33 rg 298 585 72 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 304 593 Tm (Review) Tj ET
+0.06 0.23 0.33 rg 371 585 82 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 377 593 Tm (Compare) Tj ET
+0.06 0.23 0.33 rg 454 585 105 24 re f
+BT /F2 10 Tf 1 1 1 rg 1 0 0 1 460 593 Tm (Verify) Tj ET
+0.91 0.95 0.96 rg 52 520 87 64 re f
+BT /F2 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 58 570 Tm (R1 | MVP) Tj ET
+0.91 0.95 0.96 rg 140 520 91 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 570 Tm (US-01 Capture) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 558 Tm (CPU/RAM; US-07) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 546 Tm (reject invalid data) Tj ET
+0.91 0.95 0.96 rg 232 520 65 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 238 570 Tm (US-02 Label) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 238 558 Tm (a session) Tj ET
+0.91 0.95 0.96 rg 298 520 72 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 304 570 Tm (US-03 View) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 304 558 Tm (history) Tj ET
+0.91 0.95 0.96 rg 371 520 82 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 377 570 Tm (US-04 Compare) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 377 558 Tm (resources) Tj ET
+0.91 0.95 0.96 rg 454 520 105 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 460 570 Tm (US-09 CI and) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 460 558 Tm (migrations) Tj ET
+0.96 0.97 0.98 rg 52 455 87 64 re f
+BT /F2 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 58 505 Tm (R2 | Energy) Tj ET
+0.96 0.97 0.98 rg 140 455 91 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 505 Tm (US-05 Accept) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 493 Tm (compatible power) Tj ET
+0.96 0.97 0.98 rg 232 455 65 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 238 505 Tm (-) Tj ET
+0.96 0.97 0.98 rg 298 455 72 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 304 505 Tm (US-05 Energy) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 304 493 Tm (and coverage) Tj ET
+0.96 0.97 0.98 rg 371 455 82 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 377 505 Tm (US-06 Compare) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 377 493 Tm (compatible data) Tj ET
+0.96 0.97 0.98 rg 454 455 105 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 460 505 Tm (-) Tj ET
+0.91 0.95 0.96 rg 52 390 87 64 re f
+BT /F2 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 58 440 Tm (R3 | Demo) Tj ET
+0.91 0.95 0.96 rg 140 390 91 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 146 440 Tm (-) Tj ET
+0.91 0.95 0.96 rg 232 390 65 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 238 440 Tm (-) Tj ET
+0.91 0.95 0.96 rg 298 390 72 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 304 440 Tm (-) Tj ET
+0.91 0.95 0.96 rg 371 390 82 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 377 440 Tm (-) Tj ET
+0.91 0.95 0.96 rg 454 390 105 64 re f
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 460 440 Tm (US-08 Reproduce and) Tj ET
+BT /F1 9 Tf 0.13 0.18 0.22 rg 1 0 0 1 460 428 Tm (label demo data) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 367 Tm (R1 | Show a complete resource comparison) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 350 Tm (Capture readings, start and end sessions, compare CPU and RAM, and show a passing CI run.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 324 Tm (R2 | Validate the energy increment) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 307 Tm (Confirm supported sources and scopes on the target PC. Verify the calculation with known inputs and) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 292 Tm (demonstrate the unavailable-data path if a compatible sensor is absent.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 266 Tm (R3 | Demonstrate reproducibly) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 249 Tm (Load fixtures into a clean database, confirm simulated labels and expected comparisons, and rehearse) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 234 Tm (the end-to-end workflow.) Tj ET
+BT /F2 11 Tf 0.06 0.23 0.33 rg 1 0 0 1 52 208 Tm (5. References) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 191 Tm (Olarte, L. M. \(2026\). Software Engineering II: Workshop 1. Universidad Nacional de Colombia. Course) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 176 Tm (handout used for scope and deliverable structure.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 150 Tm (Sanchez Quintero, A. S. \(2026\). Monitor de recursos y energÌa del PC. Project Proposal, Delivery 01.) Tj ET
+BT /F1 11 Tf 0.13 0.18 0.22 rg 1 0 0 1 52 135 Tm (Course repository.) Tj ET
+0.76 0.83 0.86 rg 52 48 508 1 re f
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 52 31 Tm (UNIVERSIDAD NACIONAL DE COLOMBIA) Tj ET
+BT /F2 8 Tf 0.29 0.36 0.41 rg 1 0 0 1 536 31 Tm (5 / 5) Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000154 00000 n 
+0000000239 00000 n 
+0000000288 00000 n 
+0000000587 00000 n 
+0000004733 00000 n 
+0000005032 00000 n 
+0000008914 00000 n 
+0000009213 00000 n 
+0000012998 00000 n 
+0000013299 00000 n 
+0000017585 00000 n 
+0000017886 00000 n 
+trailer
+<<
+/Size 14
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+23367
+%%EOF

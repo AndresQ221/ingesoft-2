@@ -7,3 +7,8 @@ Proyecto final de Andres Sebastian Sanchez Quintero.
 - [Abrir el PDF en español](Final-Project/entregas/entrega-01/Project-Proposal.pdf)
 - [Revisar el checklist de evaluación](Final-Project/entregas/entrega-01/README.md)
 - [Ver el índice del proyecto final](Final-Project/README.md)
+
+## Taller 1 · Requisitos y planeación
+
+- [Abrir el PDF del taller](Workshop-1/Workshop-1.pdf)
+- [Localizar cada evidencia para la evaluación](Workshop-1/README.md)
