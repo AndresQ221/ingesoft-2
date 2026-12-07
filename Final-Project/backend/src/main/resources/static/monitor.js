@@ -3,6 +3,7 @@ const limit = document.querySelector("#limit");
 const status = document.querySelector("#status");
 const cpu = document.querySelector("#cpu");
 const ram = document.querySelector("#ram");
+const gpu = document.querySelector("#gpu");
 const formatTime = new Intl.DateTimeFormat(undefined, { timeStyle: "medium" });
 let requestNumber = 0;
 
@@ -32,19 +33,19 @@ function draw(samples) {
   if (end !== start) {
     addSvg("text", { x: bounds.right, y: 306, "text-anchor": "end" }, formatTime.format(end));
   }
-  for (const [key, color] of [["cpuPct", "var(--cpu)"], ["ramPct", "var(--ram)"]]) {
-    const path = samples.map((sample, index) => {
-      const action = index === 0 || times[index] - times[index - 1] > 30000 ? "M" : "L";
-      return action + x(times[index]) + " " + y(sample[key]);
-    }).join(" ");
-    addSvg("path", { d: path, stroke: color, fill: "none", "stroke-width": 2.5 });
+  for (const [key, color] of [["cpuPct", "var(--cpu)"], ["ramPct", "var(--ram)"], ["gpuPct", "var(--gpu)"]]) {
+    const path = [];
     for (const [i, time] of times.entries()) {
-      const isolatedBefore = i === 0 || time - times[i - 1] > 30000;
-      const isolatedAfter = i === times.length - 1 || times[i + 1] - time > 30000;
+      const value = samples[i][key];
+      if (value == null) continue;
+      const isolatedBefore = samples[i - 1]?.[key] == null || time - times[i - 1] > 30000;
+      const isolatedAfter = samples[i + 1]?.[key] == null || times[i + 1] - time > 30000;
+      path.push((isolatedBefore ? "M" : "L") + x(time) + " " + y(value));
       if ((isolatedBefore && isolatedAfter) || i === times.length - 1) {
-        addSvg("circle", { cx: x(time), cy: y(samples[i][key]), r: 3.5, fill: color });
+        addSvg("circle", { cx: x(time), cy: y(value), r: 3.5, fill: color });
       }
     }
+    if (path.length) addSvg("path", { d: path.join(" "), stroke: color, fill: "none", "stroke-width": 2.5 });
   }
 }
 
@@ -59,6 +60,7 @@ async function refresh() {
     const latest = samples.at(-1);
     cpu.textContent = latest ? latest.cpuPct.toFixed(1) + "%" : "—";
     ram.textContent = latest ? latest.ramPct.toFixed(1) + "%" : "—";
+    gpu.textContent = latest?.gpuPct != null ? latest.gpuPct.toFixed(1) + "%" : "Unavailable";
     const message = latest ? samples.length + " readings · Last sample at " + formatTime.format(Date.parse(latest.capturedAt)) + " (local time)."
       : "No readings yet. Start the local collector to see activity.";
     if (status.textContent !== message) status.textContent = message;

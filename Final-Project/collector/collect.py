@@ -45,7 +45,8 @@ def main():
     port = os.environ.get("MONITOR_PORT", "8080")
     url = f"http://127.0.0.1:{port}/api/v1/devices/local-pc/samples"
     with amd_sensor() as sensor:
-        print(f"Power source: {sensor.source if sensor else 'unavailable'}", flush=True)
+        print(f"Power source: {(sensor.source if sensor else None) or 'unavailable'}", flush=True)
+        print(f"GPU usage: {'supported' if sensor and sensor.supports_usage else 'unavailable'}", flush=True)
         collect(url, token, args, sensor)
 
 
@@ -60,15 +61,17 @@ def collect(url, token, args, sensor):
             "ramPct": ram,
             "capturedAt": datetime.now(timezone.utc).isoformat(),
         }
-        power = sensor.read() if sensor else None
-        if power is not None:
-            sample["power"] = power
+        if sensor:
+            sample.update(sensor.read())
+        power = sample.get("power")
         try:
             result = send_sample(url, token, sample)
         except (URLError, TimeoutError) as error:
             parser.exit(1, f"Failed to send telemetry: {error}\n")
         power_text = f"{power['watts']:g} W" if power is not None else "unavailable"
-        print(f"{sample['capturedAt']}  CPU {cpu}%  RAM {ram}%  Power {power_text}  {result}", flush=True)
+        gpu = sample.get("gpuPct")
+        gpu_text = f"{gpu:g}%" if gpu is not None else "unavailable"
+        print(f"{sample['capturedAt']}  CPU {cpu}%  RAM {ram}%  GPU {gpu_text}  Power {power_text}  {result}", flush=True)
         remaining -= 1
 
 

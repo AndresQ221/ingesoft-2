@@ -1,14 +1,15 @@
-"""Optional read-only AMD ADLX power source."""
+"""Optional read-only AMD ADLX telemetry source."""
 
 import math
 from contextlib import contextmanager
 
 
-class AmdPowerSensor:
+class AmdSensor:
     def __init__(self, helper):
         system = helper.GetSystemServices()
         self.monitor = system.GetPerformanceMonitoringServices()
         self.gpu = self.method_name = self.scope = self.source = None
+        self.supports_usage = False
         for gpu in system.GetGPUs():
             support = self.monitor.GetSupportedGPUMetrics(gpu)
             if support is None:
@@ -18,22 +19,39 @@ class AmdPowerSensor:
             elif support.IsSupportedGPUPower():
                 method_name, scope = "GPUPower", "GPU"
             else:
+                method_name, scope = None, None
+            supports_usage = support.IsSupportedGPUUsage()
+            if not method_name and not supports_usage:
                 continue
             self.gpu, self.method_name, self.scope = gpu, method_name, scope
-            self.source = f"AMD ADLX {method_name} ({gpu.Name()}, {gpu.UniqueId()})"
+            self.supports_usage = supports_usage
+            if method_name:
+                self.source = f"AMD ADLX {method_name} ({gpu.Name()}, {gpu.UniqueId()})"
             break
 
     def read(self):
-        if self.gpu is None:
-            return None
         try:
             metrics = self.monitor.GetCurrentGPUMetrics(self.gpu)
-            watts = getattr(metrics, self.method_name)() if metrics is not None else None
+        except RuntimeError:
+            return {}
+        if metrics is None:
+            return {}
+        values = {}
+        usage = self.read_metric(metrics, "GPUUsage") if self.supports_usage else None
+        if usage is not None and 0 <= usage <= 100:
+            values["gpuPct"] = usage
+        watts = self.read_metric(metrics, self.method_name) if self.method_name else None
+        if watts is not None and 0 <= watts <= 1_000_000:
+            values["power"] = {"watts": watts, "source": self.source, "scope": self.scope}
+        return values
+
+    @staticmethod
+    def read_metric(metrics, name):
+        try:
+            value = getattr(metrics, name)()
         except RuntimeError:
             return None
-        if watts is None or not math.isfinite(watts) or watts < 0:
-            return None
-        return {"watts": watts, "source": self.source, "scope": self.scope}
+        return value if value is not None and math.isfinite(value) else None
 
     def release(self):
         self.gpu = None
@@ -60,7 +78,7 @@ def amd_sensor():
     sensor = None
     try:
         try:
-            sensor = AmdPowerSensor(helper)
+            sensor = AmdSensor(helper)
         except (AttributeError, RuntimeError):
             sensor = None
         yield sensor if sensor and sensor.gpu is not None else None

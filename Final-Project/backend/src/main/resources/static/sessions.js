@@ -126,6 +126,12 @@ function showComparison({ baseline, candidate, difference, energy }) {
     ["Average RAM", "avgRam"], ["Peak RAM", "peakRam"]]) {
     rows.push([label, percentage(baseline.metrics[key]), percentage(candidate.metrics[key]), delta(difference?.[key])]);
   }
+  for (const [label, key] of [["Average GPU", "avgGpu"], ["Peak GPU", "peakGpu"]]) {
+    rows.push([label, ...[baseline, candidate].map(session =>
+      session.metrics[key] == null ? "Unavailable" : percentage(session.metrics[key])),
+    difference?.[key] == null ? "Unavailable" : delta(difference[key])]);
+  }
+  rows.push(["GPU readings", baseline.gpuSampleCount, candidate.gpuSampleCount, "—"]);
   rows.push(
     ["Measured energy", energyCell(energy.baseline), energyCell(energy.candidate),
       energy.differenceWh == null ? "Unavailable" : signedEnergyFormat.format(energy.differenceWh) + " Wh"],
@@ -144,7 +150,7 @@ function showComparison({ baseline, candidate, difference, energy }) {
   }
   comparisonResult.hidden = false;
   comparisonStatus.textContent = difference
-    ? "Differences show candidate minus baseline. CPU and RAM use percentage points (pp). Energy in Wh covers only valid intervals."
+    ? "Differences show candidate minus baseline. Usage differences are in percentage points (pp). Energy in Wh covers only valid intervals."
     : "At least one session has no readings. Record a session with the collector running to get a difference.";
 }
 

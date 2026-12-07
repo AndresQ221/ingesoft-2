@@ -12,7 +12,7 @@
   <main>
     <header>
       <h1>PC Resource Monitor</h1>
-      <p>CPU and memory usage on this PC</p>
+      <p>CPU, memory, and GPU usage on this PC</p>
     </header>
     <section aria-labelledby="history-heading">
       <div class="toolbar">
@@ -26,8 +26,9 @@
       <div class="legend">
         <span class="cpu">CPU <strong id="cpu">—</strong></span>
         <span class="ram">RAM <strong id="ram">—</strong></span>
+        <span class="gpu">GPU <strong id="gpu">—</strong></span>
       </div>
-      <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU and RAM readings over time"></svg>
+      <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU, RAM, and GPU usage over time"></svg>
       <p id="status" role="status">Loading readings…</p>
     </section>
     <section aria-labelledby="session-heading">

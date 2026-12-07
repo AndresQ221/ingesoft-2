@@ -35,4 +35,5 @@ CREATE INDEX IF NOT EXISTS sessions_by_device_and_start
 ALTER TABLE telemetry_sample
     ADD COLUMN IF NOT EXISTS power_w double precision,
     ADD COLUMN IF NOT EXISTS power_source text,
-    ADD COLUMN IF NOT EXISTS power_scope text;
+    ADD COLUMN IF NOT EXISTS power_scope text,
+    ADD COLUMN IF NOT EXISTS gpu_pct double precision CHECK (gpu_pct BETWEEN 0 AND 100);

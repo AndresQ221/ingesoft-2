@@ -13,12 +13,17 @@ public interface SessionRepository {
     Optional<SessionStats> stats(String deviceId, UUID id);
     List<TimedPower> powerReadings(String deviceId, ActivitySession session);
 
-    record Metrics(Double avgCpu, Double peakCpu, Double avgRam, Double peakRam) {
+    record Metrics(Double avgCpu, Double peakCpu, Double avgRam, Double peakRam, Double avgGpu, Double peakGpu) {
         Metrics differenceFrom(Metrics baseline) {
             return new Metrics(avgCpu - baseline.avgCpu, peakCpu - baseline.peakCpu,
-                    avgRam - baseline.avgRam, peakRam - baseline.peakRam);
+                    avgRam - baseline.avgRam, peakRam - baseline.peakRam,
+                    delta(avgGpu, baseline.avgGpu), delta(peakGpu, baseline.peakGpu));
+        }
+
+        private static Double delta(Double candidate, Double baseline) {
+            return candidate == null || baseline == null ? null : candidate - baseline;
         }
     }
 
-    record SessionStats(ActivitySession session, long sampleCount, Metrics metrics) {}
+    record SessionStats(ActivitySession session, long sampleCount, Metrics metrics, long gpuSampleCount) {}
 }
