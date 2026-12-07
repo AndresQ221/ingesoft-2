@@ -1,0 +1,377 @@
+openapi: 3.1.0
+info:
+  title: PC Resource Monitor API
+  version: 1.0.0
+  description: >
+    Loopback API for PC telemetry and activity sessions. All examples use synthetic
+    data. The demo-pc device is read-only. Use a disposable database for write exercises.
+servers:
+  - url: /
+    description: Current monitor
+tags:
+  - name: Samples
+  - name: Sessions
+  - name: Demo
+paths:
+  /api/v1/devices/{deviceId}/samples:
+    parameters:
+      - $ref: '#/components/parameters/DeviceId'
+    get:
+      tags: [Samples]
+      operationId: listSamples
+      summary: List the most recent samples in capture order
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 600, default: 120}
+          example: 3
+      responses:
+        '200':
+          description: Samples ordered oldest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Sample'}
+              example:
+                -
+                  sampleId: d1000000-0000-4000-8000-000000000124
+                  capturedAt: '2026-01-01T14:10:00Z'
+                  cpuPct: 37
+                  ramPct: 60
+                  gpuPct: 70
+                  cpuTempC: 69
+                  gpuTempC: 71
+                  power: {watts: 165, source: Synthetic GPU power source, scope: GPU}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    post:
+      tags: [Samples]
+      operationId: ingestSamples
+      summary: Store a batch of measurements
+      description: Identical retries count as duplicates. A conflicting ID rejects the entire batch. The demo device rejects writes.
+      security:
+        - collectorToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              minItems: 1
+              maxItems: 100
+              items: {$ref: '#/components/schemas/Sample'}
+            example:
+              - sampleId: e1000000-0000-4000-8000-000000000001
+                capturedAt: '2026-01-01T14:00:10Z'
+                cpuPct: 22
+                ramPct: 48
+                gpuPct: 35
+                cpuTempC: 53
+                gpuTempC: 56
+                power: {watts: 75, source: Synthetic write exercise, scope: GPU}
+      responses:
+        '200':
+          description: Batch processed
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/IngestResult'}
+              examples:
+                newBatch:
+                  value: {inserted: 1, duplicates: 0}
+                replay:
+                  value: {inserted: 0, duplicates: 1}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401':
+          description: Collector token missing or invalid
+        '403': {$ref: '#/components/responses/DemoReadOnly'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409':
+          description: An existing sample has the same ID and different content
+  /api/v1/devices/{deviceId}/sessions:
+    parameters:
+      - $ref: '#/components/parameters/DeviceId'
+    get:
+      tags: [Sessions]
+      operationId: listSessions
+      summary: List sessions, most recent first
+      responses:
+        '200':
+          description: Open and closed sessions
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Session'}
+              example:
+                - &juego
+                  id: d0000000-0000-4000-8000-000000000002
+                  label: Juego
+                  startedAt: '2026-01-01T14:06:00Z'
+                  endedAt: '2026-01-01T14:10:00Z'
+                - &reposo
+                  id: d0000000-0000-4000-8000-000000000001
+                  label: Reposo
+                  startedAt: '2026-01-01T14:00:00Z'
+                  endedAt: '2026-01-01T14:04:00Z'
+        '404': {$ref: '#/components/responses/NotFound'}
+    post:
+      tags: [Sessions]
+      operationId: startSession
+      summary: Start an activity session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [label]
+              properties:
+                label: {type: string, minLength: 1, maxLength: 80}
+            example: {label: Synthetic write exercise}
+      responses:
+        '201':
+          description: Session created with server-assigned timestamps
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Session'}
+              example:
+                id: e2000000-0000-4000-8000-000000000001
+                label: Synthetic write exercise
+                startedAt: '2026-01-01T14:00:00Z'
+                endedAt: null
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/DemoReadOnly'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409':
+          description: The device already has an active session
+  /api/v1/devices/{deviceId}/sessions/{id}/close:
+    parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - $ref: '#/components/parameters/SessionId'
+    patch:
+      tags: [Sessions]
+      operationId: closeSession
+      summary: End a session
+      description: Repeating the request preserves the original closing time.
+      responses:
+        '200':
+          description: Closed session
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Session'}
+              example:
+                id: e2000000-0000-4000-8000-000000000001
+                label: Synthetic write exercise
+                startedAt: '2026-01-01T14:00:00Z'
+                endedAt: '2026-01-01T14:04:00Z'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '403': {$ref: '#/components/responses/DemoReadOnly'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/v1/devices/{deviceId}/sessions/{id}/timeline:
+    parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - $ref: '#/components/parameters/SessionId'
+    get:
+      tags: [Sessions]
+      operationId: getSessionTimeline
+      summary: Get samples captured during a session
+      description: The start is inclusive and the end is exclusive. An active session returns a snapshot through the request time.
+      responses:
+        '200':
+          description: Session and ordered timeline
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Timeline'}
+              examples:
+                reposoExcerpt:
+                  summary: Reposo response with one sample shown
+                  value:
+                    session: *reposo
+                    durationMs: 240000
+                    samples:
+                      - sampleId: d1000000-0000-4000-8000-000000000000
+                        capturedAt: '2026-01-01T14:00:00Z'
+                        cpuPct: 7
+                        ramPct: 31
+                        gpuPct: 3
+                        cpuTempC: 40
+                        gpuTempC: 42
+                        power: {watts: 45, source: Synthetic GPU power source, scope: GPU}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/v1/devices/{deviceId}/sessions/comparison:
+    parameters:
+      - $ref: '#/components/parameters/DeviceId'
+    get:
+      tags: [Sessions]
+      operationId: compareSessions
+      summary: Compare two closed sessions on the same device
+      description: Differences are candidate minus baseline. Usage deltas use percentage points, temperatures use Celsius, and energy uses watt-hours.
+      parameters:
+        - name: baselineId
+          in: query
+          required: true
+          schema: {type: string, format: uuid, default: d0000000-0000-4000-8000-000000000001}
+        - name: candidateId
+          in: query
+          required: true
+          schema: {type: string, format: uuid, default: d0000000-0000-4000-8000-000000000002}
+      responses:
+        '200':
+          description: Session statistics and usable energy coverage
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Comparison'}
+              example:
+                baseline:
+                  session: *reposo
+                  sampleCount: 24
+                  gpuSampleCount: 24
+                  cpuTempSampleCount: 24
+                  gpuTempSampleCount: 24
+                  metrics: {avgCpu: 8.9166666667, peakCpu: 11, avgRam: 32, peakRam: 33, avgGpu: 6, peakGpu: 9, avgCpuTemp: 42, peakCpuTemp: 44, avgGpuTemp: 43.5, peakGpuTemp: 45}
+                candidate:
+                  session: *juego
+                  sampleCount: 24
+                  gpuSampleCount: 24
+                  cpuTempSampleCount: 24
+                  gpuTempSampleCount: 24
+                  metrics: {avgCpu: 48.5, peakCpu: 60, avgRam: 56.5, peakRam: 59, avgGpu: 77, peakGpu: 90, avgCpuTemp: 63.5, peakCpuTemp: 70, avgGpuTemp: 66, peakGpuTemp: 73}
+                difference: {avgCpu: 39.5833333333, peakCpu: 49, avgRam: 24.5, peakRam: 26, avgGpu: 71, peakGpu: 81, avgCpuTemp: 21.5, peakCpuTemp: 26, avgGpuTemp: 22.5, peakGpuTemp: 28}
+                energy:
+                  baseline: {wattHours: 3, source: Synthetic GPU power source, scope: GPU, coverage: 1, unavailableReason: null}
+                  candidate: {wattHours: 11, source: Synthetic GPU power source, scope: GPU, coverage: 1, unavailableReason: null}
+                  differenceWh: 8
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409':
+          description: A selected session is still active
+  /demo:
+    get:
+      tags: [Demo]
+      operationId: getSyntheticDemo
+      summary: Open the synthetic demo dashboard
+      description: HTML dashboard using only demo-pc data. Try the Samples and Sessions endpoints with demo-pc for JSON.
+      responses:
+        '200':
+          description: Read-only demo dashboard with Reposo and Juego
+          content:
+            text/html:
+              schema: {type: string}
+components:
+  securitySchemes:
+    collectorToken:
+      type: http
+      scheme: bearer
+      description: Use the token configured for your disposable local instance.
+  parameters:
+    DeviceId:
+      name: deviceId
+      in: path
+      required: true
+      description: Use demo-pc for synthetic reads and local-pc for the local collector.
+      schema: {type: string, default: demo-pc}
+    SessionId:
+      name: id
+      in: path
+      required: true
+      description: Session UUID returned by the listing or creation endpoint.
+      schema: {type: string, format: uuid, default: d0000000-0000-4000-8000-000000000001}
+  responses:
+    BadRequest:
+      description: Invalid body, query parameter, UUID, or identical comparison identifiers
+    NotFound:
+      description: Device or session does not exist in the requested device
+    DemoReadOnly:
+      description: The demo device does not accept writes
+  schemas:
+    Power:
+      type: [object, 'null']
+      required: [watts, source, scope]
+      properties:
+        watts: {type: number, minimum: 0, maximum: 1000000}
+        source: {type: string, minLength: 1, maxLength: 160}
+        scope: {type: string, enum: [GPU, GPU_BOARD, WHOLE_PC]}
+    Sample:
+      type: object
+      required: [sampleId, capturedAt, cpuPct, ramPct]
+      properties:
+        sampleId: {type: string, format: uuid}
+        capturedAt: {type: string, format: date-time, description: Capture time in UTC}
+        cpuPct: {type: number, minimum: 0, maximum: 100}
+        ramPct: {type: number, minimum: 0, maximum: 100}
+        gpuPct: {type: [number, 'null'], minimum: 0, maximum: 100}
+        cpuTempC: {type: [number, 'null'], minimum: -100, maximum: 200}
+        gpuTempC: {type: [number, 'null'], minimum: -100, maximum: 200}
+        power: {$ref: '#/components/schemas/Power'}
+    IngestResult:
+      type: object
+      required: [inserted, duplicates]
+      properties:
+        inserted: {type: integer, minimum: 0}
+        duplicates: {type: integer, minimum: 0}
+    Session:
+      type: object
+      required: [id, label, startedAt, endedAt]
+      properties:
+        id: {type: string, format: uuid}
+        label: {type: string}
+        startedAt: {type: string, format: date-time}
+        endedAt: {type: [string, 'null'], format: date-time, description: Null for an active session}
+    Timeline:
+      type: object
+      required: [session, durationMs, samples]
+      properties:
+        session: {$ref: '#/components/schemas/Session'}
+        durationMs: {type: integer, format: int64, minimum: 0}
+        samples:
+          type: array
+          items: {$ref: '#/components/schemas/Sample'}
+    Metrics:
+      type: [object, 'null']
+      properties:
+        avgCpu: {type: [number, 'null']}
+        peakCpu: {type: [number, 'null']}
+        avgRam: {type: [number, 'null']}
+        peakRam: {type: [number, 'null']}
+        avgGpu: {type: [number, 'null']}
+        peakGpu: {type: [number, 'null']}
+        avgCpuTemp: {type: [number, 'null']}
+        peakCpuTemp: {type: [number, 'null']}
+        avgGpuTemp: {type: [number, 'null']}
+        peakGpuTemp: {type: [number, 'null']}
+    SessionStats:
+      type: object
+      required: [session, sampleCount, gpuSampleCount, cpuTempSampleCount, gpuTempSampleCount, metrics]
+      properties:
+        session: {$ref: '#/components/schemas/Session'}
+        sampleCount: {type: integer, minimum: 0}
+        gpuSampleCount: {type: integer, minimum: 0}
+        cpuTempSampleCount: {type: integer, minimum: 0}
+        gpuTempSampleCount: {type: integer, minimum: 0}
+        metrics: {$ref: '#/components/schemas/Metrics'}
+    SessionEnergy:
+      type: object
+      required: [wattHours, source, scope, coverage, unavailableReason]
+      properties:
+        wattHours: {type: [number, 'null'], minimum: 0}
+        source: {type: [string, 'null']}
+        scope: {enum: [GPU, GPU_BOARD, WHOLE_PC, null]}
+        coverage: {type: number, minimum: 0, maximum: 1, description: Fraction of session time covered}
+        unavailableReason: {enum: [NO_VALID_INTERVALS, MIXED_SOURCES, null]}
+    EnergyComparison:
+      type: object
+      required: [baseline, candidate, differenceWh]
+      properties:
+        baseline: {$ref: '#/components/schemas/SessionEnergy'}
+        candidate: {$ref: '#/components/schemas/SessionEnergy'}
+        differenceWh: {type: [number, 'null']}
+    Comparison:
+      type: object
+      required: [baseline, candidate, difference, energy]
+      properties:
+        baseline: {$ref: '#/components/schemas/SessionStats'}
+        candidate: {$ref: '#/components/schemas/SessionStats'}
+        difference: {$ref: '#/components/schemas/Metrics'}
+        energy: {$ref: '#/components/schemas/EnergyComparison'}

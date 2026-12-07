@@ -14,6 +14,16 @@ The project proposes a web application that records PC resource usage, stores me
 
 Each session lasts four minutes. The expected synthetic GPU energy is **3 Wh** for Reposo and **11 Wh** for Juego, with full coverage and an **8 Wh** difference. The demo view only queries the read-only `demo-pc` device. The real collector continues writing to `local-pc`, and the demo skips hardware inventory.
 
+## Try the API in Swagger UI
+
+Start the backend, then open [Swagger UI](http://127.0.0.1:8080/swagger-ui.html). The [OpenAPI contract](backend/src/main/resources/static/openapi.yaml) is also served by the monitor at `/openapi.yaml`. Swagger's **Try it out** executes requests against the current local instance.
+
+1. Use `GET /api/v1/devices/{deviceId}/samples` with `deviceId = demo-pc` and `limit = 3` to see synthetic telemetry.
+2. Use `GET /api/v1/devices/{deviceId}/sessions` with `demo-pc` to list **Reposo** and **Juego**. Try the timeline endpoint with the prefilled Reposo UUID.
+3. Execute the comparison with the prefilled demo UUIDs. Expect **3 Wh**, **11 Wh**, and a difference of **8 Wh**. Open [the demo dashboard](http://127.0.0.1:8080/demo) to see the same sessions as charts.
+
+For write exercises, start another backend instance with a disposable PostgreSQL database, a separate local port, and a test-only token. In that instance, use `local-pc` to open a session. In Swagger, select **Authorize**, enter the test token, and send the sample example with a fresh UUID and the current UTC capture time before closing the session. Ingestion alone uses the bearer token. Demo writes are rejected.
+
 ## Run the local CPU and RAM monitor
 
 The first increment collects real CPU and RAM readings, stores them through a Spring Boot REST API, and charts recent samples in the browser.
