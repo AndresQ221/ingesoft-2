@@ -6,6 +6,23 @@ Course project for Software Engineering II.
 
 The project proposes a web application that records PC resource usage, stores measurements in a relational database, and lets the user compare activity sessions. Energy calculations depend on the availability and scope of a power reading.
 
+## Run the local CPU and RAM monitor
+
+The first increment collects real CPU and RAM readings, stores them through a Spring Boot REST API, and charts recent samples in the browser.
+
+1. Use Java 21 or later, Maven 3.9, Python 3, and PostgreSQL. Create a development database with a user that can create tables. The default URL is `jdbc:postgresql://127.0.0.1:55432/pc_monitor` with user `monitor`. Override the URL and user with `MONITOR_DB_URL` and `MONITOR_DB_USER` as needed.
+2. Set `MONITOR_DB_PASSWORD` and a strong `MONITOR_INGEST_TOKEN` in the backend's environment. Use the same token for the collector. Keep both values outside the repository.
+3. From the repository root, run `mvn -f Final-Project/backend/pom.xml spring-boot:run`. Spring applies the initial schema and provisions the `local-pc` device.
+4. In a second terminal, set `MONITOR_INGEST_TOKEN`, install dependencies with `python -m pip install -r Final-Project/collector/requirements.txt`, and run `python Final-Project/collector/collect.py`. It samples every 10 seconds until stopped. For a short capture, add `--count 6 --interval 2`.
+5. Open [the local dashboard](http://127.0.0.1:8080/). If port 8080 is in use, set `MONITOR_PORT` to a free port in both processes.
+
+| Endpoint | Behavior |
+| --- | --- |
+| `POST /api/v1/devices/local-pc/samples` | Accepts a JSON array of samples with `sampleId`, `capturedAt`, `cpuPct`, and `ramPct`. Requires a bearer token. An identical replay reports a duplicate. A conflicting sample ID rejects the entire batch. |
+| `GET /api/v1/devices/local-pc/samples?limit=120` | Returns the latest samples, ordered from oldest to newest. The limit can be set between 1 and 600. |
+
+The API listens only on loopback. The dashboard refreshes every five seconds.
+
 ## Deliveries
 
 | Delivery | Start here | Status |

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Resource Monitor</title>
+  <link rel="stylesheet" href="/monitor.css">
+  <script src="/monitor.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PC Resource Monitor</h1>
+      <p>CPU and memory usage on this PC</p>
+    </header>
+    <section aria-labelledby="history-heading">
+      <div class="toolbar">
+        <h2 id="history-heading">Recent readings</h2>
+        <label>Show <select id="limit">
+          <option value="60">60 readings</option>
+          <option value="120" selected>120 readings</option>
+          <option value="600">600 readings</option>
+        </select></label>
+      </div>
+      <div class="legend">
+        <span class="cpu">CPU <strong id="cpu">—</strong></span>
+        <span class="ram">RAM <strong id="ram">—</strong></span>
+      </div>
+      <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU and RAM readings over time"></svg>
+      <p id="status" role="status">Loading readings…</p>
+    </section>
+  </main>
+</body>
+</html>

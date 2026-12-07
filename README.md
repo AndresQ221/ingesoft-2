@@ -2,6 +2,10 @@
 
 Proyecto final de Andres Sebastian Sanchez Quintero.
 
+## Avance de implementación · Monitor de CPU y RAM
+
+- [Código e instrucciones para ejecutar el monitor en tu PC](Final-Project/README.md#run-the-local-cpu-and-ram-monitor)
+
 ## Entrega 01 · Propuesta general del proyecto
 
 - [Abrir el PDF en español](Final-Project/entregas/entrega-01/Project-Proposal.pdf)

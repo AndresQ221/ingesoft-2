@@ -1,0 +1,65 @@
+package edu.unal.ingesoft.monitor.infrastructure;
+
+import edu.unal.ingesoft.monitor.application.TelemetryRepository;
+import edu.unal.ingesoft.monitor.application.TelemetryService.SampleConflict;
+import edu.unal.ingesoft.monitor.domain.TelemetrySample;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class PostgresTelemetryRepository implements TelemetryRepository {
+    private final JdbcTemplate jdbc;
+
+    public PostgresTelemetryRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public boolean deviceExists(String deviceId) {
+        return Boolean.TRUE.equals(jdbc.queryForObject(
+                "SELECT EXISTS (SELECT 1 FROM device WHERE id = ?)", Boolean.class, deviceId));
+    }
+
+    @Override
+    public boolean insert(String deviceId, TelemetrySample sample) {
+        int inserted = jdbc.update("""
+                INSERT INTO telemetry_sample (device_id, sample_id, captured_at, cpu_pct, ram_pct)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT (device_id, sample_id) DO NOTHING
+                """, deviceId, sample.sampleId(), sample.capturedAt().atOffset(ZoneOffset.UTC),
+                sample.cpuPct(), sample.ramPct());
+        if (inserted == 1) {
+            return true;
+        }
+        TelemetrySample existing = jdbc.queryForObject("""
+                SELECT sample_id, captured_at, cpu_pct, ram_pct FROM telemetry_sample
+                WHERE device_id = ? AND sample_id = ?
+                """, this::readSample, deviceId, sample.sampleId());
+        if (!sample.equals(existing)) {
+            throw new SampleConflict();
+        }
+        return false;
+    }
+
+    @Override
+    public List<TelemetrySample> latest(String deviceId, int limit) {
+        return jdbc.query("""
+                SELECT * FROM (
+                    SELECT sample_id, captured_at, cpu_pct, ram_pct FROM telemetry_sample
+                    WHERE device_id = ? ORDER BY captured_at DESC, sample_id DESC LIMIT ?
+                ) recent ORDER BY captured_at, sample_id
+                """, this::readSample, deviceId, limit);
+    }
+
+    private TelemetrySample readSample(ResultSet row, int index) throws SQLException {
+        return new TelemetrySample(row.getObject("sample_id", UUID.class),
+                row.getObject("captured_at", OffsetDateTime.class).toInstant(),
+                row.getDouble("cpu_pct"), row.getDouble("ram_pct"));
+    }
+}
