@@ -9,7 +9,8 @@ from uuid import uuid4
 
 import psutil
 from amd_power import amd_sensor
-from temperature_snapshot import read_temperature
+from cpu_snapshot import TechnicalSnapshot
+from temperature_snapshot import read_cpu_sensor
 
 
 def send_sample(url, token, sample):
@@ -53,20 +54,26 @@ def main():
 
 def collect(url, token, args, sensor, parser):
     remaining = args.count
+    technical = TechnicalSnapshot()
     while args.count == 0 or remaining > 0:
-        cpu = psutil.cpu_percent(interval=args.interval)
-        ram = psutil.virtual_memory().percent
+        psutil.cpu_percent()
+        logical_usage = psutil.cpu_percent(interval=args.interval, percpu=True)
+        cpu = psutil.cpu_percent()
+        memory = psutil.virtual_memory()
         sample = {
             "sampleId": str(uuid4()),
             "cpuPct": cpu,
-            "ramPct": ram,
+            "ramPct": memory.percent,
             "capturedAt": datetime.now(timezone.utc).isoformat(),
         }
+        gpu_details = {}
         if sensor:
-            metrics = sensor.read(include_temperatures=True)
+            metrics = sensor.read(include_temperatures=True, technical=gpu_details)
+            gpu_details.update(metrics)
             metrics.pop("gpuHotspotC", None)
             sample.update(metrics)
-        cpu_temperature = read_temperature()
+        cpu_sensor = read_cpu_sensor()
+        cpu_temperature = cpu_sensor.get("celsius")
         if cpu_temperature is not None:
             sample["cpuTempC"] = cpu_temperature
         power = sample.get("power")
@@ -74,10 +81,11 @@ def collect(url, token, args, sensor, parser):
             result = send_sample(url, token, sample)
         except (URLError, TimeoutError) as error:
             parser.exit(1, f"Failed to send telemetry: {error}\n")
+        technical.publish(sample, logical_usage, memory, gpu_details, cpu_sensor.get("details", {}))
         power_text = f"{power['watts']:g} W" if power is not None else "unavailable"
         gpu = sample.get("gpuPct")
         gpu_text = f"{gpu:g}%" if gpu is not None else "unavailable"
-        print(f"{sample['capturedAt']}  CPU {cpu}%  RAM {ram}%  GPU {gpu_text}  Power {power_text}  {result}", flush=True)
+        print(f"{sample['capturedAt']}  CPU {cpu}%  RAM {memory.percent}%  GPU {gpu_text}  Power {power_text}  {result}", flush=True)
         remaining -= 1
 
 

@@ -12,7 +12,51 @@ tags:
   - name: Samples
   - name: Sessions
   - name: Demo
+  - name: Hardware
 paths:
+  /api/v1/hardware/telemetry:
+    get:
+      tags: [Hardware]
+      operationId: latestTechnicalDetails
+      summary: Read the latest local technical snapshot
+      description: Live CPU, RAM, graphics, storage and network details. CPU array positions identify zero-based logical processors. Missing sensors are unavailable, and disk and network rates need two samples.
+      responses:
+        '200':
+          description: Fresh local CPU details
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [capturedAt, physicalCores, frequencyMHz, logicalUsagePct]
+                properties:
+                  capturedAt: {type: string, format: date-time}
+                  physicalCores: {type: [integer, 'null'], minimum: 1}
+                  frequencyMHz: {type: [number, 'null'], exclusiveMinimum: 0}
+                  logicalUsagePct:
+                    type: array
+                    items: {type: number, minimum: 0, maximum: 100}
+                  physicalCoreGroups:
+                    type: array
+                    description: Logical processor indexes grouped by physical core when Windows exposes the topology.
+                    items: {type: array, items: {type: integer, minimum: 0}}
+                  logicalFrequencyMHz:
+                    type: array
+                    description: Windows frequency readings ordered by logical processor, or an empty array when unavailable.
+                    items: {type: [integer, 'null'], minimum: 1}
+                  cpuUsagePct: {type: [number, 'null'], minimum: 0, maximum: 100}
+                  cpuTempC: {type: [number, 'null']}
+                  ryzen: {type: [object, 'null'], description: AMD-indexed core temperatures and socket power when reported by the overlay}
+                  memory: {type: [object, 'null'], description: Usage percent and total, used and available bytes}
+                  gpu: {type: [object, 'null'], description: Supported AMD GPU metrics in percent, Celsius, watts, MHz, MB and RPM}
+                  storage: {type: [object, 'null'], description: System volume capacity and aggregate disk throughput in bytes per second}
+                  network: {type: [object, 'null'], description: Aggregate sent and received bytes per second}
+              example:
+                capturedAt: '2026-01-01T14:10:00Z'
+                physicalCores: 2
+                frequencyMHz: 3200
+                logicalUsagePct: [12.4, 21, 39.5, 5.2]
+        '204':
+          description: No fresh local snapshot is available
   /api/v1/devices/{deviceId}/samples:
     parameters:
       - $ref: '#/components/parameters/DeviceId'

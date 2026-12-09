@@ -4,6 +4,7 @@ import csv
 import ctypes
 import math
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -21,6 +22,9 @@ class CpuTemperatureSensor:
         self.process = self.directory = self.path = self.column = None
         self.offset = 0
         self.sample = None
+        self.details = {}
+        self.core_columns = {}
+        self.ppt_column = None
         self.sample_time = self.next_start = 0.0
 
     def sdk_logger(self):
@@ -100,8 +104,32 @@ class CpuTemperatureSensor:
             row = [value.strip() for value in next(csv.reader([line]))]
             if self.COLUMN in row:
                 self.column = row.index(self.COLUMN)
+                self.core_columns = {
+                    int(match[1]): index for index, name in enumerate(row)
+                    if (match := re.fullmatch(r"Core (\d+) CurrentTemperature \(C\)", name))
+                }
+                self.ppt_column = row.index("PPT Current Value (W)") if "PPT Current Value (W)" in row else None
             elif self.column is not None and len(row) > self.column:
                 value = float(row[self.column])
                 if math.isfinite(value) and 0 < value < 150:
                     self.sample = value
                     self.sample_time = time.monotonic()
+                    temperatures = {
+                        core: reading for core, index in self.core_columns.items()
+                        if (reading := self.read_number(row, index)) is not None and 0 < reading < 150
+                    }
+                    watts = self.read_number(row, self.ppt_column)
+                    self.details = {
+                        "coreTemperaturesC": temperatures,
+                        "packagePowerW": watts if watts is not None and watts >= 0 else None,
+                    }
+
+    @staticmethod
+    def read_number(row, index):
+        if index is None or index >= len(row):
+            return None
+        try:
+            value = float(row[index])
+        except ValueError:
+            return None
+        return value if math.isfinite(value) else None

@@ -1,7 +1,8 @@
 param(
     [string]$Python = 'python.exe',
     [ValidateSet('top-right', 'top-left', 'bottom-right', 'bottom-left')]
-    [string]$Corner = 'top-right'
+    [string]$Corner = 'top-right',
+    [switch]$OverlayOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,12 +15,13 @@ $overlay = Join-Path $PSScriptRoot 'collector\overlay.py'
 $pythonw = Join-Path (Split-Path $pythonPath) 'pythonw.exe'
 if (-not (Test-Path -LiteralPath $pythonw)) { throw 'pythonw.exe was not found beside the selected Python.' }
 
-# Refresh the collector once so it loads the installed ADLX binding.
-& (Join-Path $PSScriptRoot 'Start-Monitor.ps1') -Python $pythonPath -NoWindow
+if (-not $OverlayOnly) {
+    & (Join-Path $PSScriptRoot 'Start-Monitor.ps1') -Python $pythonPath -NoWindow
+}
 
-$running = Get-Process python,pythonw -ErrorAction SilentlyContinue |
-    Where-Object MainWindowTitle -EQ 'PC Monitor Overlay' | Select-Object -First 1
-if (-not $running) {
+# FindWindow includes a window hidden by Ctrl+Alt+F9.
+& $pythonPath -c 'import ctypes,sys; sys.exit(0 if ctypes.windll.user32.FindWindowW(None,"PC Monitor Overlay") else 1)'
+if ($LASTEXITCODE -ne 0) {
     try {
         Start-Process -FilePath $pythonw -Verb RunAs -ArgumentList ('"' + $overlay + '" --corner ' + $Corner)
     } catch {

@@ -11,6 +11,7 @@
   <script src="/sessions.js" defer></script>
   <script src="/hardware.js" defer></script>
   <script src="/workspace.js" defer></script>
+  <script src="/cpu-details.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,6 +25,7 @@
       <a href="#detail-heading" data-workspace="sessions">Sessions</a>
       <a href="#comparison-heading" data-workspace="comparison">Comparison</a>
       <a id="hardware-link" href="#hardware-heading" data-workspace="hardware">Components</a>
+      <a id="cpu-details-link" href="#cpu-details-heading" data-workspace="cpu-details" hidden>Technical details</a>
     </nav>
     <nav class="workspace-links" aria-label="Resources">
       <a id="demo-link" href="/demo">Synthetic demo</a>
@@ -123,6 +125,38 @@
         <p id="hardware-status" role="status"></p>
         <div id="hardware-parts" class="hardware-grid"></div>
       </section>
+    </div>
+    <div class="workspace-view" data-view="cpu-details" hidden>
+      <p id="cpu-detail-status" role="status">Waiting for the collector…</p>
+      <div id="technical-panels" class="technical-panels" hidden>
+        <section aria-labelledby="cpu-details-heading">
+          <h2 id="cpu-details-heading">CPU</h2>
+          <dl class="technical-values">
+            <div><dt>Usage</dt><dd id="technical-cpu-usage"></dd></div>
+            <div><dt>Temperature</dt><dd id="technical-cpu-temperature"></dd></div>
+            <div><dt>Socket power (PPT)</dt><dd id="technical-cpu-power"></dd></div>
+            <div><dt>Physical cores</dt><dd id="physical-cores"></dd></div>
+            <div><dt>Logical processors</dt><dd id="logical-count"></dd></div>
+            <div><dt>Reported frequency</dt><dd id="cpu-frequency"></dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="technical-ram-heading">
+          <h2 id="technical-ram-heading">Memory</h2>
+          <dl id="technical-ram" class="technical-values"></dl>
+        </section>
+        <section aria-labelledby="technical-gpu-heading">
+          <h2 id="technical-gpu-heading">Graphics</h2>
+          <dl id="technical-gpu" class="technical-values"></dl>
+        </section>
+        <section aria-labelledby="technical-storage-heading">
+          <h2 id="technical-storage-heading">Storage</h2>
+          <dl id="technical-storage" class="technical-values"></dl>
+        </section>
+        <section aria-labelledby="technical-network-heading">
+          <h2 id="technical-network-heading">Network</h2>
+          <dl id="technical-network" class="technical-values"></dl>
+        </section>
+      </div>
     </div>
   </main>
 </body>

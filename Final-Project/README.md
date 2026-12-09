@@ -59,6 +59,9 @@ saves both encrypted for your Windows account in `%LOCALAPPDATA%\PCResourceMonit
 Use `-Configure` to replace the saved configuration and `-DatabaseUrl` and
 `-DatabaseUser` if your local database differs from the defaults. The launcher
 opens the app after it verifies that a fresh CPU and RAM sample reached the API.
+If the existing `Ingesoft2Monitor` PostgreSQL cluster is stopped, the launcher
+starts it for the default connection. For a custom database, start PostgreSQL
+before launching the monitor.
 For installations that already have a local `Ingesoft2Monitor` configuration,
 run the launcher once with `-ImportPreviousSetup` to migrate those credentials
 into the encrypted launcher configuration.
@@ -77,6 +80,7 @@ when available and opens the default browser otherwise.
 - **Sessions** lets you start or end a recording and inspect its timeline.
 - **Comparison** aligns the two selected sessions at 0:00 and shows their statistics.
 - **Components** shows the local hardware inventory and expandable specifications.
+- **Technical details** shows CPU usage, package temperature, reported frequency, core and thread counts, and Ryzen socket power (PPT) when available. The view also shows RAM, graphics, storage, and network readings. Only the latest technical snapshot is kept in local AppData. The synthetic demo hides this view.
 
 | Endpoint | Behavior |
 | --- | --- |
@@ -119,6 +123,8 @@ On a configured Windows installation, run
 administrator prompt for the Ryzen overlay. This restarts the collector so it
 loads AMD ADLX and keeps CPU temperatures available while the overlay runs,
 even when it is hidden with **Ctrl+Alt+F9**.
+Use `-OverlayOnly` to start the Ryzen overlay while keeping the existing
+server and collector running.
 
 The collector stores available Ryzen and GPU temperatures in PostgreSQL as `cpuTempC` and `gpuTempC`. The dashboard includes a Celsius chart and compares average and peak values, valid reading counts, and differences for both sensors. Older samples and periods without a sensor appear as unavailable and are excluded from temperature averages.
 

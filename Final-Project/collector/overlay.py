@@ -87,7 +87,7 @@ class Overlay:
 
     def update_metrics(self):
         sample = readings(self.sensor, self.cpu_sensor)
-        publish_temperature(sample.get("cpuTempC"))
+        publish_temperature(sample.get("cpuTempC"), self.cpu_sensor.details)
         power = sample.get("power")
         values = [
             (sample.get("cpuPct"), "%"), (sample.get("ramPct"), "%"), (sample.get("gpuPct"), "%"),

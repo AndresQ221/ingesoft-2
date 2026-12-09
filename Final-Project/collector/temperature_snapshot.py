@@ -13,7 +13,7 @@ def snapshot_path():
     return Path(local) / "Ingesoft2Monitor" / "ryzen-temperature.json" if local else None
 
 
-def publish_temperature(value):
+def publish_temperature(value, details=None):
     path = snapshot_path()
     if path is None or value is None:
         return
@@ -22,7 +22,7 @@ def publish_temperature(value):
         path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
             temporary = Path(stream.name)
-            json.dump({"celsius": value, "observedAt": time.time()}, stream)
+            json.dump({"celsius": value, "observedAt": time.time(), "details": details or {}}, stream)
         temporary.replace(path)
         temporary = None
     except OSError:
@@ -35,14 +35,14 @@ def publish_temperature(value):
                 pass
 
 
-def read_temperature():
+def read_cpu_sensor():
     path = snapshot_path()
     if path is None:
-        return None
+        return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         age = time.time() - data["observedAt"]
         value = data["celsius"]
-        return value if 0 <= age <= 4 and math.isfinite(value) and 0 < value < 150 else None
+        return data if 0 <= age <= 4 and math.isfinite(value) and 0 < value < 150 else {}
     except (OSError, ValueError, TypeError, KeyError):
-        return None
+        return {}

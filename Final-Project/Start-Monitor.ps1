@@ -63,6 +63,26 @@ function Stop-LocalProcess($Process) {
     }
 }
 
+function Start-ExistingLocalDatabase($Url) {
+    if ($Url -ne 'jdbc:postgresql://127.0.0.1:55432/pc_monitor') { return }
+    if (Get-NetTCPConnection -LocalPort 55432 -State Listen -ErrorAction SilentlyContinue) { return }
+
+    $data = Join-Path $env:LOCALAPPDATA 'Ingesoft2Monitor\postgres'
+    $versionFile = Join-Path $data 'PG_VERSION'
+    if (-not (Test-Path -LiteralPath $versionFile -PathType Leaf)) {
+        throw 'Start PostgreSQL before launching the monitor. The existing local cluster was not found.'
+    }
+    $version = (Get-Content -LiteralPath $versionFile -Raw).Trim()
+    if ($version -notmatch '^[0-9]+$') { throw 'The existing PostgreSQL version could not be identified.' }
+    $pgCtl = Join-Path $env:ProgramFiles "PostgreSQL\$version\bin\pg_ctl.exe"
+    if (-not (Test-Path -LiteralPath $pgCtl -PathType Leaf)) {
+        throw "PostgreSQL $version was not found. Start the existing cluster before launching the monitor."
+    }
+    $dbLog = Join-Path (Split-Path -Parent $data) 'postgres.log'
+    & $pgCtl start -D $data -l $dbLog -o '-h 127.0.0.1 -p 55432' -w -t 25
+    if ($LASTEXITCODE) { throw 'The existing PostgreSQL cluster did not start. Check the local PostgreSQL log.' }
+}
+
 $environment = @{
     MONITOR_DB_URL = $DatabaseUrl
     MONITOR_DB_USER = $DatabaseUser
@@ -94,6 +114,7 @@ try {
     if ($config.Url -notmatch '^jdbc:postgresql://(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?/[^?&#;,]+$') {
         throw 'The saved database URL must point to this PC.'
     }
+    Start-ExistingLocalDatabase $config.Url
     $environment.MONITOR_DB_PASSWORD = [pscredential]::new('local', $config.Password).GetNetworkCredential().Password
     $environment.MONITOR_INGEST_TOKEN = [pscredential]::new('local', $config.Token).GetNetworkCredential().Password
     $oldServer = $null

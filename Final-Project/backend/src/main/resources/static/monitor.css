@@ -100,6 +100,13 @@ tbody tr:hover { background: #202638; }
 .hardware-card dl { margin-bottom: 0; }
 .hardware-card dt { font-weight: 600; margin-top: .45rem; }
 .hardware-card dd { margin: .1rem 0 0; color: var(--muted); }
+#cpu-detail-status { margin: 0; }
+.technical-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1rem; }
+.technical-values { margin: .75rem 0 0; }
+.technical-values > div { display: flex; justify-content: space-between; gap: .8rem; padding: .48rem 0; border-bottom: 1px solid var(--line); }
+.technical-values > div:last-child { border: 0; }
+.technical-values dt { color: var(--muted); }
+.technical-values dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 800px) {
   body { display: block; }

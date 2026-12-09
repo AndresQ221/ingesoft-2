@@ -2,11 +2,13 @@ const workspaceLinks = [...document.querySelectorAll("[data-workspace]")];
 const workspaceViews = document.querySelectorAll("[data-view]");
 const workspaceHeading = document.querySelector("#workspace-title");
 const workspaceSubtitle = document.querySelector("#dashboard-subtitle");
+document.querySelector("#cpu-details-link").hidden = demoMode;
 const workspaceDescriptions = {
   overview: demoMode ? "Explore synthetic usage, temperatures, and power." : "Monitor usage, temperatures, and power on this PC.",
   sessions: demoMode ? "Explore the timelines of the two sample sessions." : "Record an activity and inspect its telemetry over time.",
   comparison: "Compare recorded sessions from the same elapsed time.",
   hardware: "Inspect the components and specifications of this PC.",
+  "cpu-details": "Inspect live CPU, memory, graphics, storage, and network metrics.",
 };
 
 function openWorkspace() {

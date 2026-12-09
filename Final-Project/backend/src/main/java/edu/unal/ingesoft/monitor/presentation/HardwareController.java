@@ -1,5 +1,6 @@
 package edu.unal.ingesoft.monitor.presentation;
 
+import edu.unal.ingesoft.monitor.infrastructure.LocalCpuSnapshot;
 import edu.unal.ingesoft.monitor.infrastructure.WindowsHardwareInventory;
 import java.util.Locale;
 import org.springframework.http.CacheControl;
@@ -13,9 +14,19 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 public class HardwareController {
     private final WindowsHardwareInventory inventory;
+    private final LocalCpuSnapshot cpu;
 
-    public HardwareController(WindowsHardwareInventory inventory) {
+    public HardwareController(WindowsHardwareInventory inventory, LocalCpuSnapshot cpu) {
         this.inventory = inventory;
+        this.cpu = cpu;
+    }
+
+    @GetMapping(value = {"/api/v1/hardware/telemetry", "/api/v1/hardware/cpu"},
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<LocalCpuSnapshot.Details> cpuDetails() {
+        return cpu.latest()
+                .map(details -> ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(details))
+                .orElseGet(() -> ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build());
     }
 
     @GetMapping(value = "/api/v1/hardware", produces = MediaType.APPLICATION_JSON_VALUE)

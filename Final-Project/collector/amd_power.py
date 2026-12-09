@@ -14,6 +14,8 @@ class AmdSensor:
         self.gpu = self.method_name = self.scope = self.source = None
         self.supports_usage = False
         self.temperature_metrics = {}
+        self.technical_metrics = {}
+        self.technical_identity = {}
         for gpu in system.GetGPUs():
             support = self.monitor.GetSupportedGPUMetrics(gpu)
             if support is None:
@@ -36,11 +38,18 @@ class AmdSensor:
             self.gpu, self.method_name, self.scope = gpu, method_name, scope
             self.supports_usage = supports_usage
             self.temperature_metrics = temperatures
+            self.technical_metrics = {
+                key: method for key, method in (
+                    ("clockMHz", "GPUClockSpeed"), ("memoryClockMHz", "GPUVRAMClockSpeed"),
+                    ("fanRpm", "GPUFanSpeed"), ("vramUsedMB", "GPUVRAM"),
+                ) if getattr(support, "IsSupported" + method, lambda: False)()
+            }
+            self.technical_identity = {"model": gpu.Name(), "vramTotalMB": self.read_metric(gpu, "TotalVRAM")}
             if method_name:
                 self.source = f"AMD ADLX {method_name} ({gpu.Name()}, {gpu.UniqueId()})"
             break
 
-    def read(self, *, include_temperatures=False):
+    def read(self, *, include_temperatures=False, technical=None):
         try:
             metrics = self.monitor.GetCurrentGPUMetrics(self.gpu)
         except RuntimeError:
@@ -59,13 +68,19 @@ class AmdSensor:
                 temperature = self.read_metric(metrics, method)
                 if temperature is not None:
                     values[key] = temperature
+        if technical is not None:
+            technical.update(self.technical_identity)
+            for key, method in self.technical_metrics.items():
+                value = self.read_metric(metrics, method)
+                if value is not None and value >= 0:
+                    technical[key] = value
         return values
 
     @staticmethod
     def read_metric(metrics, name):
         try:
             value = getattr(metrics, name)()
-        except RuntimeError:
+        except (AttributeError, RuntimeError):
             return None
         return value if value is not None and math.isfinite(value) else None
 
