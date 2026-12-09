@@ -3,7 +3,9 @@
 import argparse
 import ctypes
 import json
+import queue
 import sys
+import threading
 import time
 import tkinter as tk
 from ctypes import wintypes
@@ -53,7 +55,7 @@ class Overlay:
                              bg="#122125", fg="#f4fbfa", anchor="e")
             value.grid(row=row, column=1, sticky="e")
             self.labels.append(value)
-        tk.Label(self.root, text="Ctrl+Alt+F9 hide · Ctrl+Alt+F10 exit",
+        tk.Label(self.root, text="Ctrl+Alt+F9 hide/show · Ctrl+Alt+F10 exit",
                  font=("Segoe UI", 8), bg="#122125", fg="#a8c8c6").grid(
                      row=len(self.labels), columnspan=2, pady=(6, 0))
 
@@ -96,25 +98,55 @@ class Overlay:
             label.config(text=format_value(value, unit))
         self.root.after(1000, self.update_metrics)
 
-    def poll_hotkeys(self):
-        message = wintypes.MSG()
-        while self.window.PeekMessageW(ctypes.byref(message), None, self.HOTKEY_MESSAGE, self.HOTKEY_MESSAGE, 1):
-            if message.wParam == self.EXIT:
-                self.root.quit()
-                return
-            if message.wParam == self.TOGGLE:
-                self.hidden = not self.hidden
-                self.window.ShowWindow(ctypes.c_void_p(self.handle), 0 if self.hidden else 4)
-        self.root.after(50, self.poll_hotkeys)
+    def toggle_visibility(self):
+        self.hidden = not self.hidden
+        self.window.ShowWindow(ctypes.c_void_p(self.handle), 0 if self.hidden else 4)
 
-    def run(self):
+    def listen_for_hotkeys(self):
+        # A dedicated Windows message queue keeps Tk from consuming WM_HOTKEY.
+        kernel = ctypes.WinDLL("kernel32")
+        self.hotkey_thread_id = kernel.GetCurrentThreadId()
+        message = wintypes.MSG()
+        self.window.PeekMessageW(ctypes.byref(message), None, 0, 0, 0)
         registered = []
         try:
             for hotkey, key in ((self.TOGGLE, 0x78), (self.EXIT, 0x79)):
                 if not self.window.RegisterHotKey(None, hotkey, 0x4003, key):
-                    raise RuntimeError("Could not register Ctrl+Alt+F9/F10. Close the other overlay or free those shortcuts.")
+                    shortcut = "F9" if hotkey == self.TOGGLE else "F10"
+                    error = ctypes.WinError(
+                        ctypes.get_last_error(),
+                        f"Could not register Ctrl+Alt+{shortcut}. Close the other overlay or free that shortcut.",
+                    )
+                    self.hotkey_ready.put(error)
+                    return
                 registered.append(hotkey)
-            # Tk creates the native wrapper when the first geometry is applied.
+            self.hotkey_ready.put(None)
+            while self.window.GetMessageW(ctypes.byref(message), None, 0, 0) > 0:
+                if message.message == self.HOTKEY_MESSAGE:
+                    self.hotkey_actions.put(message.wParam)
+        finally:
+            for hotkey in registered:
+                self.window.UnregisterHotKey(None, hotkey)
+
+    def poll_hotkeys(self):
+        while not self.hotkey_actions.empty():
+            action = self.hotkey_actions.get_nowait()
+            if action == self.EXIT:
+                self.root.quit()
+                return
+            if action == self.TOGGLE:
+                self.toggle_visibility()
+        self.root.after(50, self.poll_hotkeys)
+
+    def run(self):
+        self.hotkey_ready = queue.SimpleQueue()
+        self.hotkey_actions = queue.SimpleQueue()
+        listener = threading.Thread(target=self.listen_for_hotkeys, daemon=True)
+        listener.start()
+        try:
+            error = self.hotkey_ready.get(timeout=5)
+            if error is not None:
+                raise error
             self.root.deiconify()
             self.show()
             psutil.cpu_percent()
@@ -122,8 +154,9 @@ class Overlay:
             self.root.after(50, self.poll_hotkeys)
             self.root.mainloop()
         finally:
-            for hotkey in registered:
-                self.window.UnregisterHotKey(None, hotkey)
+            if listener.is_alive() and hasattr(self, "hotkey_thread_id"):
+                self.window.PostThreadMessageW(self.hotkey_thread_id, 0x0012, 0, 0)  # WM_QUIT
+                listener.join(timeout=1)
             self.root.destroy()
 
 

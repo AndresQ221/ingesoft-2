@@ -61,7 +61,14 @@ On Windows, **PC components** lists the detected CPU, graphics, memory, drives, 
 
 ## Windows game overlay
 
-Run `python Final-Project/collector/overlay.py` with the collector's Python environment, then set the game to **borderless windowed** mode on the primary display. The overlay refreshes once per second and starts in the top-right corner. Use `--corner bottom-left`, `bottom-right`, or `top-left` to change the position. Press **Ctrl+Alt+F9** to hide or show it and **Ctrl+Alt+F10** to exit.
+Run `python Final-Project/collector/overlay.py` with the collector's Python environment, then set the game to **borderless windowed** mode on the primary display. The overlay refreshes once per second and starts in the top-right corner. Use `--corner bottom-left`, `bottom-right`, or `top-left` to change the position.
+
+The shortcuts are global on Windows, so you can use them while another window has focus.
+
+- **Ctrl+Alt+F9** hides the overlay. Press it again to show the same window. Metrics continue updating while it is hidden.
+- **Ctrl+Alt+F10** exits the overlay. Run the command again to reopen it.
+
+If Windows reports that a shortcut is already registered, close any previous overlay instance or release the shortcut in the other app, then relaunch the overlay.
 
 The overlay reads CPU and RAM usage locally through psutil. With the optional AMD ADLX binding it also displays GPU utilization, temperature, hotspot temperature, and power when supported. For CPU temperature, install the [AMD Ryzen Master Monitoring SDK](https://www.amd.com/en/developer/ryzen-master-monitoring-sdk.html) and start the overlay from a terminal running as administrator. The overlay uses the SDK's installed monitoring utility in the background, reads its package temperature once per second, and removes its temporary log when it exits normally. Keep Afterburner closed when using this source. If the SDK or a fresh reading is unavailable, the overlay shows **N/A**. Run with `--probe` to check the CPU reading and SDK status. The existing collector handles session history independently.
 
