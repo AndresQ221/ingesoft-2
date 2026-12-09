@@ -4,100 +4,126 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PC Resource Monitor</title>
+  <link rel="icon" type="image/png" href="/resource-monitor-logo.png">
   <link rel="stylesheet" href="/monitor.css">
   <script src="/monitor.js" defer></script>
   <script src="/session-charts.js" defer></script>
   <script src="/sessions.js" defer></script>
   <script src="/hardware.js" defer></script>
+  <script src="/workspace.js" defer></script>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>PC Resource Monitor</h1>
-      <p id="dashboard-subtitle">CPU, memory, and GPU usage on this PC</p>
-      <nav class="dashboard-links" aria-label="Dashboard">
-        <a id="hardware-link" href="#hardware-heading">PC components</a>
-        <a id="demo-link" href="/demo">Try the synthetic demo</a>
-        <a id="live-link" href="/" hidden>Return to the local monitor</a>
-        <a href="/swagger-ui.html">API documentation</a>
-      </nav>
-      <p id="demo-notice" class="demo-notice" hidden>
-        <strong>Synthetic data.</strong> Reposo (idle) is the first four-minute session. Juego (gaming) is the second.
-        This view uses only the demo device.
-      </p>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#history-heading">
+      <img class="brand-icon" src="/resource-monitor-logo.png" width="40" height="40" alt="">
+      <span>Resource Monitor<small>Local workspace</small></span>
+    </a>
+    <nav class="workspace-nav" aria-label="Monitor sections">
+      <a href="#history-heading" data-workspace="overview" aria-current="page">Overview</a>
+      <a href="#detail-heading" data-workspace="sessions">Sessions</a>
+      <a href="#comparison-heading" data-workspace="comparison">Comparison</a>
+      <a id="hardware-link" href="#hardware-heading" data-workspace="hardware">Components</a>
+    </nav>
+    <nav class="workspace-links" aria-label="Resources">
+      <a id="demo-link" href="/demo">Synthetic demo</a>
+      <a id="live-link" href="/" hidden>Local monitor</a>
+      <a href="/swagger-ui.html">API documentation</a>
+    </nav>
+  </aside>
+  <main id="main-content">
+    <header class="page-header">
+      <div>
+        <h1 id="workspace-title">Overview</h1>
+        <p id="dashboard-subtitle">Monitor usage, temperatures, and power on this PC.</p>
+      </div>
+      <span class="connection" id="connection" data-state="loading">Connecting</span>
     </header>
-    <section aria-labelledby="history-heading">
-      <div class="toolbar">
-        <h2 id="history-heading">Recent readings</h2>
-        <label>Show <select id="limit">
-          <option value="60">60 readings</option>
-          <option value="120" selected>120 readings</option>
-          <option value="600">600 readings</option>
-        </select></label>
+    <p id="demo-notice" class="demo-notice" hidden>
+      <strong>Synthetic data.</strong> Reposo (idle) and Juego (gaming) are two four-minute sessions.
+    </p>
+    <div class="workspace-view overview" data-view="overview">
+      <div class="metrics" aria-label="Latest readings">
+        <div class="metric cpu"><span>CPU usage</span><strong id="cpu">—</strong></div>
+        <div class="metric ram"><span>Memory usage</span><strong id="ram">—</strong></div>
+        <div class="metric gpu"><span>GPU usage</span><strong id="gpu">—</strong></div>
+        <div class="metric power"><span id="power-label">Measured power</span><strong id="latest-power">—</strong></div>
       </div>
-      <div class="legend">
-        <span class="cpu">CPU <strong id="cpu">—</strong></span>
-        <span class="ram">RAM <strong id="ram">—</strong></span>
-        <span class="gpu">GPU <strong id="gpu">—</strong></span>
-      </div>
-      <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU, RAM, and GPU usage over time"></svg>
-      <p id="status" role="status">Loading readings…</p>
-    </section>
-    <section aria-labelledby="temperature-heading">
-      <h2 id="temperature-heading">Temperature history</h2>
-      <div class="legend">
-        <span class="cpu">CPU <strong id="cpu-temp">—</strong></span>
-        <span class="gpu">GPU <strong id="gpu-temp">—</strong></span>
-      </div>
-      <svg id="temperature-chart" viewBox="0 0 760 320" role="img" aria-label="CPU and GPU temperature in Celsius over time"></svg>
-      <p id="temperature-status" role="status">Loading temperature readings…</p>
-    </section>
-    <section aria-labelledby="session-heading">
-      <h2 id="session-heading">Activity sessions</h2>
-      <form id="start-session">
-        <label>Session name <input id="session-label" name="label" maxlength="80" placeholder="e.g. Idle or Gaming" required></label>
-        <button type="submit" disabled>Start session</button>
-      </form>
-      <div id="active-session" hidden>
-        <p id="active-summary"></p>
-        <button id="end-session" type="button">End session</button>
-      </div>
-      <p id="session-status" role="status"></p>
-    </section>
-    <section aria-labelledby="detail-heading">
-      <h2 id="detail-heading">Session detail</h2>
-      <form id="session-detail-form">
-        <label>Session <select id="detail-session" required></select></label>
-        <button type="submit" disabled>Show timeline</button>
-      </form>
-      <p id="detail-status" role="status">Choose a session to view its timeline.</p>
-      <div id="detail-charts" class="session-charts" hidden></div>
-    </section>
-    <section aria-labelledby="comparison-heading">
-      <h2 id="comparison-heading">Compare sessions</h2>
-      <form id="compare-sessions">
-        <label>Baseline <select id="baseline" required></select></label>
-        <label>Candidate <select id="candidate" required></select></label>
-        <button type="submit" disabled>Compare</button>
-      </form>
-      <p id="comparison-status" role="status">Close two sessions to compare them.</p>
-      <div class="table-container" id="comparison-result" hidden>
-        <table>
-          <thead><tr><th scope="col">Metric</th><th scope="col" id="baseline-title">Baseline</th>
-            <th scope="col" id="candidate-title">Candidate</th><th scope="col">Difference</th></tr></thead>
-          <tbody id="comparison-rows"></tbody>
-        </table>
-      </div>
-      <div id="comparison-charts" class="session-charts" hidden></div>
-    </section>
-    <section id="hardware-section" aria-labelledby="hardware-heading">
-      <div class="toolbar">
-        <h2 id="hardware-heading">PC components</h2>
-        <button id="hardware-refresh" type="button">Refresh components</button>
-      </div>
-      <p id="hardware-status" role="status"></p>
-      <div id="hardware-parts" class="hardware-grid"></div>
-    </section>
+      <section aria-labelledby="history-heading">
+        <div class="toolbar">
+          <h2 id="history-heading">Usage history</h2>
+          <label>Show <select id="limit">
+            <option value="60">60 readings</option>
+            <option value="120" selected>120 readings</option>
+            <option value="600">600 readings</option>
+          </select></label>
+        </div>
+        <div class="legend"><span class="cpu">CPU</span><span class="ram">RAM</span><span class="gpu">GPU</span></div>
+        <svg id="chart" viewBox="0 0 760 320" role="img" aria-label="CPU, RAM, and GPU usage over time"></svg>
+        <p id="status" role="status">Loading readings…</p>
+      </section>
+      <section aria-labelledby="temperature-heading">
+        <h2 id="temperature-heading">Temperature history</h2>
+        <div class="legend">
+          <span class="cpu">CPU <strong id="cpu-temp">—</strong></span>
+          <span class="gpu">GPU <strong id="gpu-temp">—</strong></span>
+        </div>
+        <svg id="temperature-chart" viewBox="0 0 760 320" role="img" aria-label="CPU and GPU temperature in Celsius over time"></svg>
+        <p id="temperature-status" role="status">Loading temperature readings…</p>
+      </section>
+    </div>
+    <div class="workspace-view" data-view="sessions">
+      <section aria-labelledby="session-heading">
+        <h2 id="session-heading">Activity sessions</h2>
+        <form id="start-session">
+          <label>Session name <input id="session-label" name="label" maxlength="80" placeholder="e.g. Idle or Gaming" required></label>
+          <button type="submit" disabled>Start session</button>
+        </form>
+        <div id="active-session" hidden>
+          <p id="active-summary"></p>
+          <button id="end-session" type="button">End session</button>
+        </div>
+        <p id="session-status" role="status"></p>
+      </section>
+      <section aria-labelledby="detail-heading">
+        <h2 id="detail-heading">Session detail</h2>
+        <form id="session-detail-form">
+          <label>Session <select id="detail-session" required></select></label>
+          <button type="submit" disabled>Show timeline</button>
+        </form>
+        <p id="detail-status" role="status">Choose a session to view its timeline.</p>
+        <div id="detail-charts" class="session-charts" hidden></div>
+      </section>
+    </div>
+    <div class="workspace-view" data-view="comparison">
+      <section aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Compare sessions</h2>
+        <form id="compare-sessions">
+          <label>Baseline <select id="baseline" required></select></label>
+          <label>Candidate <select id="candidate" required></select></label>
+          <button type="submit" disabled>Compare</button>
+        </form>
+        <p id="comparison-status" role="status">Close two sessions to compare them.</p>
+        <div class="table-container" id="comparison-result" hidden>
+          <table>
+            <thead><tr><th scope="col">Metric</th><th scope="col" id="baseline-title">Baseline</th>
+              <th scope="col" id="candidate-title">Candidate</th><th scope="col">Difference</th></tr></thead>
+            <tbody id="comparison-rows"></tbody>
+          </table>
+        </div>
+        <div id="comparison-charts" class="session-charts" hidden></div>
+      </section>
+    </div>
+    <div class="workspace-view" data-view="hardware">
+      <section id="hardware-section" aria-labelledby="hardware-heading">
+        <div class="toolbar">
+          <h2 id="hardware-heading">PC components</h2>
+          <button id="hardware-refresh" type="button">Refresh components</button>
+        </div>
+        <p id="hardware-status" role="status"></p>
+        <div id="hardware-parts" class="hardware-grid"></div>
+      </section>
+    </div>
   </main>
 </body>
 </html>

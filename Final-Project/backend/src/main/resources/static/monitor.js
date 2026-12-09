@@ -10,8 +10,16 @@ const status = document.querySelector("#status");
 const cpu = document.querySelector("#cpu");
 const ram = document.querySelector("#ram");
 const gpu = document.querySelector("#gpu");
+const connection = document.querySelector("#connection");
+const latestPower = document.querySelector("#latest-power");
+const powerLabel = document.querySelector("#power-label");
 const formatTime = new Intl.DateTimeFormat(undefined, { timeStyle: "medium" });
 let requestNumber = 0;
+
+function showConnection(state, label) {
+  connection.dataset.state = state;
+  connection.textContent = label;
+}
 
 function addSvg(target, tag, attributes, label) {
   const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -36,7 +44,7 @@ function drawTracks(target, tracks, series, ticks, unit, start, end, labels, lab
   const range = ticks.at(-1) - min;
   const y = value => bounds.bottom - (value - min) * (bounds.bottom - bounds.top) / range;
   for (const tick of ticks) {
-    add("line", { x1: bounds.left, x2: bounds.right, y1: y(tick), y2: y(tick), stroke: "#dde6e3" });
+    add("line", { x1: bounds.left, x2: bounds.right, y1: y(tick), y2: y(tick), stroke: "var(--line)" });
     add("text", { x: 52, y: y(tick) + 5, "text-anchor": "end" }, tick + unit);
   }
   const x = time => end === start ? bounds.left
@@ -102,12 +110,20 @@ async function refresh() {
     cpu.textContent = latest ? latest.cpuPct.toFixed(1) + "%" : "—";
     ram.textContent = latest ? latest.ramPct.toFixed(1) + "%" : "—";
     gpu.textContent = latest?.gpuPct != null ? latest.gpuPct.toFixed(1) + "%" : "Unavailable";
+    const power = latest?.power;
+    latestPower.textContent = power ? power.watts.toFixed(1) + " W" : "Unavailable";
+    powerLabel.textContent = power?.scope === "WHOLE_PC" ? "PC power" : power ? "GPU power" : "Measured power";
+    if (demoMode) showConnection("demo", "Synthetic demo");
+    else if (!latest) showConnection("waiting", "Waiting for readings");
+    else if (Date.now() - Date.parse(latest.capturedAt) > 30000) showConnection("waiting", "Readings paused");
+    else showConnection("live", "Receiving readings");
     const message = latest ? demoMode ? samples.length + " synthetic readings · The gap separates the two sessions."
       : samples.length + " readings · Last sample at " + formatTime.format(Date.parse(latest.capturedAt)) + " (local time)."
       : "No readings yet. Start the local collector to see activity.";
     if (status.textContent !== message) status.textContent = message;
   } catch {
     if (current === requestNumber) {
+      showConnection("error", "API unavailable");
       status.textContent = "Could not refresh readings. Check that the API is running.";
       temperatureStatus.textContent = "Could not refresh temperatures.";
     }

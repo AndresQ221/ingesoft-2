@@ -48,6 +48,36 @@ The first increment collects real CPU and RAM readings, stores them through a Sp
 4. In a second terminal, set `MONITOR_INGEST_TOKEN`, install dependencies with `python -m pip install -r Final-Project/collector/requirements.txt`, and run `python Final-Project/collector/collect.py`. It samples every 10 seconds until stopped. For a short capture, add `--count 6 --interval 2`.
 5. Open [the local dashboard](http://127.0.0.1:8080/). If port 8080 is in use, set `MONITOR_PORT` to a free port in both processes.
 
+### Local workspace
+
+To start or restart the backend and collector together on Windows, first build
+the backend with `mvn -f Final-Project/backend/pom.xml package`, install the
+collector requirements, and start local PostgreSQL. Then run
+`powershell -File Final-Project/Start-Monitor.ps1`. The first launch prompts for
+the existing local PostgreSQL password, generates the collector token, and
+saves both encrypted for your Windows account in `%LOCALAPPDATA%\PCResourceMonitor`.
+Use `-Configure` to replace the saved configuration and `-DatabaseUrl` and
+`-DatabaseUser` if your local database differs from the defaults. The launcher
+opens the app after it verifies that a fresh CPU and RAM sample reached the API.
+For installations that already have a local `Ingesoft2Monitor` configuration,
+run the launcher once with `-ImportPreviousSetup` to migrate those credentials
+into the encrypted launcher configuration.
+
+The launcher connects to PostgreSQL on this PC and serves the app on
+`127.0.0.1`. Real readings stay in the local database. Launcher credentials,
+logs, and process IDs are stored outside the repository in Windows Local AppData.
+Use the synthetic demo when sharing examples.
+
+With Spring Boot running, open the monitor in a dedicated window on Windows with
+`powershell -File Final-Project/Open-Monitor.ps1` from the repository root. Pass
+`-Port <port>` if you configured a different port. The launcher uses Edge app mode
+when available and opens the default browser otherwise.
+
+- **Overview** shows the latest usage and power readings, connection state, and usage and temperature history.
+- **Sessions** lets you start or end a recording and inspect its timeline.
+- **Comparison** aligns the two selected sessions at 0:00 and shows their statistics.
+- **Components** shows the local hardware inventory and expandable specifications.
+
 | Endpoint | Behavior |
 | --- | --- |
 | `POST /api/v1/devices/local-pc/samples` | Accepts a JSON array of samples with `sampleId`, `capturedAt`, `cpuPct`, and `ramPct`. Requires a bearer token. An identical replay reports a duplicate. A conflicting sample ID rejects the entire batch. |
