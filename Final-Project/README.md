@@ -114,6 +114,12 @@ Samples belong to a session when they were captured on the same device from the 
 
 ### Temperature history
 
+On a configured Windows installation, run
+`powershell -File Final-Project/Start-Temperatures.ps1` and approve the Windows
+administrator prompt for the Ryzen overlay. This restarts the collector so it
+loads AMD ADLX and keeps CPU temperatures available while the overlay runs,
+even when it is hidden with **Ctrl+Alt+F9**.
+
 The collector stores available Ryzen and GPU temperatures in PostgreSQL as `cpuTempC` and `gpuTempC`. The dashboard includes a Celsius chart and compares average and peak values, valid reading counts, and differences for both sensors. Older samples and periods without a sensor appear as unavailable and are excluded from temperature averages.
 
 Keep the administrator-launched overlay and the collector running to record Ryzen temperature. The collector uses the latest local SDK reading shared by the overlay and drops it when it becomes stale. GPU temperature is captured directly by the collector. Readings remain in the local database.

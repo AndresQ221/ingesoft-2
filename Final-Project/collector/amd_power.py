@@ -1,7 +1,10 @@
 """Optional read-only AMD ADLX telemetry source."""
 
 import math
+import os
+import sys
 from contextlib import contextmanager
+from pathlib import Path
 
 
 class AmdSensor:
@@ -73,6 +76,11 @@ class AmdSensor:
 
 @contextmanager
 def amd_sensor():
+    local = os.environ.get("LOCALAPPDATA")
+    if local:
+        addon = Path(local) / "Ingesoft2Monitor" / "adlx-python"
+        if (addon / "adlx").is_dir() and str(addon) not in sys.path:
+            sys.path.append(str(addon))
     try:
         from adlx import ADLX
     except (ImportError, OSError):

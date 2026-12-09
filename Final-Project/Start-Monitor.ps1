@@ -124,9 +124,12 @@ try {
 
     if ($oldServer) {
         # Check the credentials and new interface before stopping the existing monitor.
-        $probePort = 18081
-        if (Get-NetTCPConnection -LocalPort $probePort -State Listen -ErrorAction SilentlyContinue) {
-            throw "Port $probePort is occupied. The current server is still running."
+        $probeSocket = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+        try {
+            $probeSocket.Start()
+            $probePort = $probeSocket.LocalEndpoint.Port
+        } finally {
+            $probeSocket.Stop()
         }
         $env:MONITOR_PORT = [string]$probePort
         $probe = Start-LocalBackend 'preflight'
